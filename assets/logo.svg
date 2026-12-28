@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="emas" gradientUnits="userSpaceOnUse" x1="12" y1="8" x2="52" y2="56"><stop offset="0" stop-color="#fbeec6"/><stop offset=".38" stop-color="#e0ba72"/><stop offset=".62" stop-color="#c4924a"/><stop offset="1" stop-color="#e6c686"/></linearGradient>
+    <linearGradient id="zamrud" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f4f43"/><stop offset="1" stop-color="#0a211b"/></linearGradient>
+    <mask id="kiri" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><g clip-path="url(#atas)"><circle cx="37" cy="24" r="7.8" fill="none" stroke="#000" stroke-width="3.7"/></g></mask><mask id="kanan" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><g clip-path="url(#bawah)"><circle cx="27" cy="24" r="7.8" fill="none" stroke="#000" stroke-width="3.7"/></g></mask><clipPath id="atas"><rect width="64" height="24"/></clipPath><clipPath id="bawah"><rect y="24" width="64" height="40"/></clipPath>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#zamrud)"/>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="11.8" fill="none" stroke="url(#emas)" stroke-width=".8" opacity=".65"/>
+  <g fill="none" stroke="url(#emas)" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-width="1.9">
+      <path d="M12.5 28.5V47.5a4 4 0 0 0 4 4H47.5a4 4 0 0 0 4-4V28.5L32 42.5Z"/>
+      <path d="M14.9 49.3L25.7 39.9M49.1 49.3L38.3 39.9" stroke-width="1.1"/>
+    </g>
+    <g stroke-width="2.2">
+      <circle cx="27" cy="24" r="7.8" mask="url(#kiri)"/>
+      <circle cx="37" cy="24" r="7.8" mask="url(#kanan)"/>
+    </g>
+  </g>
+  <path d="M32 8.2l2.5 3-2.5 3.4-2.5-3.4z" fill="url(#emas)"/>
+</svg>

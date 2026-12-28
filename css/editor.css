@@ -74,10 +74,33 @@ a {
 .merek {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-weight: 700;
+  gap: 0.7rem;
   color: var(--teks);
   text-decoration: none;
+}
+
+.merek img {
+  flex: none;
+  border-radius: 0.65rem;
+  box-shadow: 0 4px 12px rgb(10 33 27 / 0.22);
+}
+
+.merek-teks {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.merek-teks small {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--aksen);
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
 }
 
 .nav-kepala {

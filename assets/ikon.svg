@@ -1,6 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0f766e"/>
-  <path d="M14 22h36v24a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="#fff"/>
-  <path d="M14 22l18 14 18-14" fill="none" stroke="#0f766e" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M32 12c-3-4-9-2-8 3 1 4 8 8 8 8s7-4 8-8c1-5-5-7-8-3z" fill="#f9c74f"/>
+  <defs>
+    <linearGradient id="emas" gradientUnits="userSpaceOnUse" x1="12" y1="8" x2="52" y2="56"><stop offset="0" stop-color="#fbeec6"/><stop offset=".38" stop-color="#e0ba72"/><stop offset=".62" stop-color="#c4924a"/><stop offset="1" stop-color="#e6c686"/></linearGradient>
+    <linearGradient id="zamrud" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f4f43"/><stop offset="1" stop-color="#0a211b"/></linearGradient>
+    <mask id="kiri" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><g clip-path="url(#atas)"><circle cx="38.6" cy="20" r="9.6" fill="none" stroke="#000" stroke-width="5.6"/></g></mask><mask id="kanan" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><g clip-path="url(#bawah)"><circle cx="25.4" cy="20" r="9.6" fill="none" stroke="#000" stroke-width="5.6"/></g></mask><clipPath id="atas"><rect width="64" height="20"/></clipPath><clipPath id="bawah"><rect y="20" width="64" height="44"/></clipPath>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#zamrud)"/>
+  <g fill="none" stroke="url(#emas)" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-width="3.8">
+      <path d="M8 28V51a4 4 0 0 0 4 4H52a4 4 0 0 0 4-4V28L32 45Z"/>
+    </g>
+    <g stroke-width="3.6">
+      <circle cx="25.4" cy="20" r="9.6" mask="url(#kiri)"/>
+      <circle cx="38.6" cy="20" r="9.6" mask="url(#kanan)"/>
+    </g>
+  </g>
 </svg>
