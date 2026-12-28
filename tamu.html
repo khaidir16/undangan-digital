@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Penerima tamu | Undangan Digital</title>
+  <link rel="icon" href="assets/ikon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="css/editor.css">
+  <link rel="stylesheet" href="css/tamu.css">
+</head>
+<body class="halaman-tamu">
+  <header class="kepala-tamu">
+    <a class="merek" href="./"><img src="assets/logo.svg" alt="Undangan Digital, ke halaman utama" width="40" height="40"></a>
+    <div>
+      <h1>Penerima tamu</h1>
+      <p id="pasangan" class="pasangan"></p>
+    </div>
+  </header>
+
+  <main class="isi-tamu">
+    <section id="tanpa-daftar" class="kartu" hidden>
+      <h2 id="judul-kosong">Daftar tamu belum ada</h2>
+      <p id="sebab-kosong">Buka <a href="./#bagian-bagikan">halaman pembuat undangan</a>, isi daftar tamu, lalu tekan "Salin tautan untuk penerima tamu". Kirim tautan itu ke ponsel petugas dan buka di sana.</p>
+    </section>
+
+    <div id="meja" class="meja" hidden>
+      <dl class="ringkasan">
+        <div><dt>Undangan hadir</dt><dd id="angka-hadir">0</dd></div>
+        <div><dt>Belum hadir</dt><dd id="angka-belum">0</dd></div>
+        <div><dt>Jumlah orang</dt><dd id="angka-orang">0</dd></div>
+      </dl>
+
+      <section class="kartu" aria-labelledby="judul-pindai">
+        <h2 id="judul-pindai">Pindai kode QR tamu</h2>
+        <div id="kamera" class="kamera" hidden>
+          <video id="video" playsinline muted aria-label="Gambar kamera"></video>
+        </div>
+        <div class="baris-tombol">
+          <button id="mulai-kamera" class="tombol" type="button">Buka kamera</button>
+          <button id="henti-kamera" class="tombol tombol-kedua" type="button" hidden>Tutup kamera</button>
+          <button id="pilih-foto" class="tombol tombol-kedua" type="button">Pilih foto kode QR</button>
+        </div>
+        <input id="berkas-foto" type="file" accept="image/*" hidden aria-label="Foto kode QR">
+        <div id="hasil-pindai" class="hasil-pindai" role="status" aria-live="polite"></div>
+        <button id="tetap-hadir" class="tombol tombol-kedua" type="button" hidden>Tetap tandai hadir</button>
+      </section>
+
+      <section class="kartu" aria-labelledby="judul-daftar">
+        <h2 id="judul-daftar">Daftar tamu</h2>
+        <div class="penyaring">
+          <label>Cari nama<input id="cari" type="search" autocomplete="off" enterkeyhint="search"></label>
+          <label>Tampilkan
+            <select id="saring">
+              <option value="semua">Semua</option>
+              <option value="belum">Belum hadir</option>
+              <option value="hadir">Sudah hadir</option>
+            </select>
+          </label>
+        </div>
+        <p id="info-daftar" class="petunjuk" role="status"></p>
+        <ul id="daftar" class="daftar-hadir"></ul>
+        <form id="tambah-luar" class="tambah-luar">
+          <label for="nama-luar">Tamu di luar daftar</label>
+          <div class="baris-input">
+            <input id="nama-luar" maxlength="80" autocomplete="off" required>
+            <button class="tombol" type="submit">Tandai hadir</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="kartu" aria-labelledby="judul-simpan">
+        <h2 id="judul-simpan">Simpan catatan</h2>
+        <p class="petunjuk">Catatan kehadiran tersimpan di peramban perangkat ini saja dan tidak tersambung ke perangkat lain. Kalau ada dua meja penerima tamu, bagi daftarnya, lalu gabungkan kedua berkas CSV setelah acara.</p>
+        <p class="petunjuk">Kode QR memudahkan pencarian nama. Kode ini bisa disalin orang lain, jadi cocokkan namanya dengan tamu yang datang.</p>
+        <div class="baris-tombol">
+          <button id="unduh-hadir" class="tombol tombol-kedua" type="button">Unduh CSV</button>
+          <button id="hapus-hadir" class="tombol tombol-kedua" type="button">Hapus catatan kehadiran</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="notifikasi" class="notifikasi" role="status" aria-live="polite"></div>
+  <noscript><p class="kartu">Halaman ini memerlukan JavaScript.</p></noscript>
+  <script type="module" src="js/tamu.js"></script>
+</body>
+</html>
