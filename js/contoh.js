@@ -1,5 +1,9 @@
 const HARI_MENUJU_ACARA = 60;
 
+// Absolute, because gallery photos must be https links that work on any device.
+const FOLDER_FOTO = 'https://khaidir16.github.io/undangan-digital/assets/contoh/';
+const FOTO_CONTOH = ['buket-merah-muda.jpg', 'cincin-emas.jpg', 'buket-putih.jpg', 'cincin-kayu.jpg'];
+
 /** @param {number} hari */
 function tanggalDariSekarang(hari) {
   const d = new Date(Date.now() + hari * 86_400_000);
@@ -29,6 +33,7 @@ export function undanganContoh() {
       { judul: 'Akad Nikah', tanggal, mulai: '08:00', selesai: '10:00', zona: 'WIB', tempat: 'Masjid Pusdai', alamat: 'Jl. Diponegoro No. 63, Bandung' },
       { judul: 'Resepsi', tanggal, mulai: '11:00', selesai: '14:00', zona: 'WIB', tempat: 'Gedung Sate', alamat: 'Jl. Diponegoro No. 22, Bandung' },
     ],
+    galeri: FOTO_CONTOH.map((nama) => FOLDER_FOTO + nama),
     busana: 'Batik atau kebaya dengan warna berikut.',
     warna: [{ hex: '#6e2b2b' }, { hex: '#c9a24b' }, { hex: '#efe3cf' }],
     turut: 'Keluarga besar Bapak Hendra\nKeluarga besar Bapak Sutrisno',
