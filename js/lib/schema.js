@@ -1,6 +1,7 @@
 // Every value that comes from a link or a form passes through normalizeInvitation,
 // so the renderer can trust the shape, the lengths, and the URL schemes.
 
+import { LAGU_SENDIRI, pilihanLagu } from './lagu.js';
 import { ID_FONT, ID_TEMPLAT, TEMPLAT_BAWAAN } from './templat.js';
 
 export const TEMA = ID_TEMPLAT;
@@ -32,7 +33,7 @@ export const BATAS = Object.freeze({
  * @typedef {{ bank: string, nomor: string, atasNama: string }} Amplop
  * @typedef {{ nama: string, judul: string, badan: string }} PilihanFont
  * @typedef {{ v: 1, tema: string, font: PilihanFont, agama: string, urutan: string, pria: Mempelai, wanita: Mempelai,
- *   kutipan: string, acara: Acara[], foto: string, musik: string, wa: string, amplop: Amplop[] }} Invitation
+ *   kutipan: string, acara: Acara[], foto: string, lagu: string, musik: string, wa: string, amplop: Amplop[] }} Invitation
  */
 
 // Control characters except tab, newline, and carriage return.
@@ -187,6 +188,8 @@ function pilihanFont(value) {
  */
 export function normalizeInvitation(raw) {
   const src = isObject(raw) ? raw : {};
+  const musik = safeUrl(src.musik);
+  const lagu = pilihanLagu(src.lagu, musik);
   return {
     v: 1,
     tema: pilih(src.tema, TEMA, TEMPLAT_BAWAAN),
@@ -198,7 +201,8 @@ export function normalizeInvitation(raw) {
     kutipan: teks(src.kutipan, BATAS.kutipan, true),
     acara: daftar(src.acara, BATAS.acara).map(acara),
     foto: safeUrl(src.foto),
-    musik: safeUrl(src.musik),
+    lagu,
+    musik: lagu === LAGU_SENDIRI ? musik : '',
     wa: normalizeWhatsApp(src.wa),
     amplop: daftar(src.amplop, BATAS.amplop).map(amplop),
   };
