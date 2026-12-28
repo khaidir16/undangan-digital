@@ -9,6 +9,7 @@ const HARI_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday
 const BULAN_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const OFFSET_JAM = { WIB: 7, WITA: 8, WIT: 9 };
 const JAM_MS = 3600 * 1000;
+const HARI_MS = 24 * JAM_MS;
 const DURASI_BAWAAN_MS = 2 * JAM_MS;
 
 export const PESAN_TAMU_BAWAAN = [
@@ -104,15 +105,42 @@ export function lokasiAcara({ tempat, alamat }) {
 }
 
 /**
+ * An event without a start time covers its whole day.
  * @param {Acara} acara
  * @returns {{ mulai: number, selesai: number }} epoch milliseconds
  */
 export function rentangAcara(acara) {
   const mulai = eventStartMs(acara);
+  if (!acara.mulai) return { mulai, selesai: mulai + HARI_MS };
   let selesai = acara.selesai ? toEpochMs(acara.tanggal, acara.selesai, acara.zona) : Number.NaN;
   // An end time at or before the start (e.g. 20.00–01.00) means the event runs past midnight.
-  if (selesai <= mulai) selesai += 24 * JAM_MS;
+  if (selesai <= mulai) selesai += HARI_MS;
   return { mulai, selesai: selesai > mulai ? selesai : mulai + DURASI_BAWAAN_MS };
+}
+
+/**
+ * An invitation often leaves the end time open, so such an event counts as running until midnight.
+ * @param {readonly Acara[]} daftar dated events, earliest first
+ * @param {number} nowMs
+ * @returns {{ jenis: 'menuju' | 'berlangsung' | 'lewat', sampai: number }} sampai is the time of the next change
+ */
+export function keadaanAcara(daftar, nowMs) {
+  const berikutnya = daftar.find((a) => eventStartMs(a) > nowMs);
+  if (berikutnya) return { jenis: 'menuju', sampai: eventStartMs(berikutnya) };
+  const akhir = Math.max(...daftar.map((a) => {
+    const { selesai } = rentangAcara(a);
+    return a.selesai ? selesai : Math.max(selesai, toEpochMs(a.tanggal, '', a.zona) + HARI_MS);
+  }));
+  return akhir > nowMs ? { jenis: 'berlangsung', sampai: akhir } : { jenis: 'lewat', sampai: Infinity };
+}
+
+/**
+ * @param {Pick<Acara, 'tanggal'>} acara
+ * @returns {[string, string]} the day and the day after it as YYYYMMDD, because calendars exclude the end date
+ */
+export function tanggalSehari({ tanggal }) {
+  const besok = new Date(Date.parse(`${tanggal}T00:00:00Z`) + HARI_MS).toISOString().slice(0, 10);
+  return [tanggal.replace(/-/g, ''), besok.replace(/-/g, '')];
 }
 
 /**
@@ -122,10 +150,11 @@ export function rentangAcara(acara) {
  */
 export function googleCalendarUrl(acara, judul) {
   const { mulai, selesai } = rentangAcara(acara);
+  const waktu = acara.mulai ? [calendarStamp(mulai), calendarStamp(selesai)] : tanggalSehari(acara);
   const params = new URLSearchParams({
     action: 'TEMPLATE',
     text: judul,
-    dates: `${calendarStamp(mulai)}/${calendarStamp(selesai)}`,
+    dates: waktu.join('/'),
     location: lokasiAcara(acara),
   });
   return `https://calendar.google.com/calendar/render?${params}`;

@@ -6,6 +6,7 @@ import {
   eventStartMs,
   googleCalendarUrl,
   hitungMundur,
+  keadaanAcara,
   rsvpWhatsAppUrl,
   saranWhatsAppUrl,
   JENIS_SARAN,
@@ -47,6 +48,23 @@ test('googleCalendarUrl memakai waktu UTC dan durasi 2 jam bila jam akhir kosong
 test('googleCalendarUrl memindahkan jam akhir ke hari berikutnya bila acara lewat tengah malam', () => {
   const url = new URL(googleCalendarUrl({ tanggal: '2027-02-14', mulai: '20:00', selesai: '01:00', zona: 'WIB', tempat: '', alamat: '' }, 'Resepsi'));
   assert.equal(url.searchParams.get('dates'), '20270214T130000Z/20270214T180000Z');
+});
+
+test('acara tanpa jam menjadi acara sepanjang hari di kalender', () => {
+  const url = new URL(googleCalendarUrl({ tanggal: '2027-02-28', mulai: '', selesai: '', zona: 'WIB', tempat: '', alamat: '' }, 'Resepsi'));
+  assert.equal(url.searchParams.get('dates'), '20270228/20270301');
+});
+
+test('keadaanAcara membedakan menuju, berlangsung, dan lewat', () => {
+  const acara = (/** @type {string} */ mulai, /** @type {string} */ selesai) => ({ tanggal: '2027-02-14', mulai, selesai, zona: 'WIB' });
+  const pukul = (/** @type {string} */ jam, tanggal = '2027-02-14') => Date.parse(`${tanggal}T${jam}:00+07:00`);
+  const daftar = [acara('08:00', '10:00'), acara('11:00', '14:00')];
+  assert.deepEqual(keadaanAcara(daftar, pukul('09:00')), { jenis: 'menuju', sampai: pukul('11:00') });
+  assert.deepEqual(keadaanAcara(daftar, pukul('12:00')), { jenis: 'berlangsung', sampai: pukul('14:00') });
+  assert.equal(keadaanAcara(daftar, pukul('14:00')).jenis, 'lewat');
+  assert.equal(keadaanAcara([acara('11:00', '')], pukul('20:00')).jenis, 'berlangsung');
+  assert.equal(keadaanAcara([acara('', '')], pukul('20:00')).jenis, 'berlangsung');
+  assert.equal(keadaanAcara([acara('', '')], pukul('00:00', '2027-02-15')).jenis, 'lewat');
 });
 
 test('hitungMundur memecah selisih waktu dan menandai acara yang sudah lewat', () => {

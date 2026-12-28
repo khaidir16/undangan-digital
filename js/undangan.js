@@ -7,6 +7,7 @@ import {
   formatTanggal,
   googleCalendarUrl,
   hitungMundur,
+  keadaanAcara,
   lokasiAcara,
   mapsEmbedUrl,
   mapsLinkUrl,
@@ -179,15 +180,14 @@ function renderHitungMundur(inv) {
   $('bagian-hitung').hidden = daftar.length === 0;
   if (daftar.length === 0) return;
 
-  const sekarang = Date.now();
-  const berikutnya = daftar.find((a) => eventStartMs(a) > sekarang);
-  $('hitung-mundur').hidden = !berikutnya;
-  $('sudah-lewat').hidden = Boolean(berikutnya);
-  if (!berikutnya) return;
+  const { jenis, sampai } = keadaanAcara(daftar, Date.now());
+  $('hitung-mundur').hidden = jenis !== 'menuju';
+  $('sedang-berlangsung').hidden = jenis !== 'berlangsung';
+  $('sudah-lewat').hidden = jenis !== 'lewat';
+  if (jenis === 'lewat') return;
 
-  const target = eventStartMs(berikutnya);
   const perbarui = () => {
-    const sisa = hitungMundur(target, Date.now());
+    const sisa = hitungMundur(sampai, Date.now());
     $('hitung-hari').textContent = String(sisa.hari);
     $('hitung-jam').textContent = String(sisa.jam).padStart(2, '0');
     $('hitung-menit').textContent = String(sisa.menit).padStart(2, '0');

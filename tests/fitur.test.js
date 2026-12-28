@@ -91,6 +91,10 @@ test('buatIcs memakai waktu UTC, melewati tengah malam, dan melindungi tanda khu
   for (const baris of ics.split('\r\n')) assert.ok(new TextEncoder().encode(baris).length <= 75, baris);
 });
 
+test('buatIcs menulis acara tanpa jam sebagai acara sepanjang hari', () => {
+  assert.match(buatIcs({ ...ACARA, mulai: '', selesai: '' }, 'Resepsi', 0), /DTSTART;VALUE=DATE:20270214\r\nDTEND;VALUE=DATE:20270215/);
+});
+
 test('uraiTamu memisahkan nomor tanpa memotong gelar', () => {
   assert.deepEqual(uraiTamu('Andi, S.Kom.\nBudi, 0812-3456-7890\nCici | +65 9123 4567\nDodi, 12345678\n1\tEka Putri\t081234567891\nandi, s.kom.'), [
     { nama: 'Andi, S.Kom.', hp: '', hpSalah: false },

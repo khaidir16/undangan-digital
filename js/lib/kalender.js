@@ -1,4 +1,4 @@
-import { calendarStamp, lokasiAcara, rentangAcara } from './format.js';
+import { calendarStamp, lokasiAcara, rentangAcara, tanggalSehari } from './format.js';
 
 const MAKS_BYTE_BARIS = 75;
 
@@ -39,6 +39,10 @@ function lipat(baris) {
  */
 export function buatIcs(acara, judul, sekarangMs) {
   const { mulai, selesai } = rentangAcara(acara);
+  const [hari, besok] = tanggalSehari(acara);
+  const waktu = acara.mulai
+    ? [`DTSTART:${calendarStamp(mulai)}`, `DTEND:${calendarStamp(selesai)}`]
+    : [`DTSTART;VALUE=DATE:${hari}`, `DTEND;VALUE=DATE:${besok}`];
   const id = `${calendarStamp(mulai)}-${judul.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
   return [
     'BEGIN:VCALENDAR',
@@ -47,8 +51,7 @@ export function buatIcs(acara, judul, sekarangMs) {
     'BEGIN:VEVENT',
     `UID:${id}@undangan-digital`,
     `DTSTAMP:${calendarStamp(sekarangMs)}`,
-    `DTSTART:${calendarStamp(mulai)}`,
-    `DTEND:${calendarStamp(selesai)}`,
+    ...waktu,
     `SUMMARY:${lindungi(judul)}`,
     `LOCATION:${lindungi(lokasiAcara(acara))}`,
     'BEGIN:VALARM',
