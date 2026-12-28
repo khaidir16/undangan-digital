@@ -2,11 +2,13 @@
 // so the renderer can trust the shape, the lengths, and the URL schemes.
 
 import { LAGU_SENDIRI, pilihanLagu } from './lagu.js';
+import { bacaQris } from './qris.js';
 import { ID_FONT, ID_TEMPLAT, TEMPLAT_BAWAAN } from './templat.js';
 
 export const TEMA = ID_TEMPLAT;
 export const AGAMA = /** @type {const} */ (['umum', 'islam', 'kristen', 'katolik', 'hindu', 'buddha', 'konghucu']);
 export const ZONA = /** @type {const} */ (['WIB', 'WITA', 'WIT']);
+export const BAHASA = /** @type {const} */ (['id', 'en']);
 export const URUTAN = /** @type {const} */ (['pria-wanita', 'wanita-pria']);
 // An empty font name means "use the template's font".
 const PILIHAN_FONT = Object.freeze(['', ...ID_FONT]);
@@ -24,16 +26,29 @@ export const BATAS = Object.freeze({
   nomor: 40,
   acara: 4,
   amplop: 3,
+  galeri: 10,
+  kisah: 6,
+  judulKisah: 60,
+  waktuKisah: 40,
+  cerita: 400,
+  busana: 200,
+  warna: 5,
+  turut: 600,
+  hp: 25,
 });
 
 /**
- * @typedef {{ nama: string, panggilan: string, ortu: string }} Mempelai
+ * @typedef {{ nama: string, panggilan: string, ortu: string, foto: string, ig: string }} Mempelai
  * @typedef {{ judul: string, tanggal: string, mulai: string, selesai: string, zona: string,
  *   tempat: string, alamat: string, peta: string }} Acara
  * @typedef {{ bank: string, nomor: string, atasNama: string }} Amplop
+ * @typedef {{ judul: string, waktu: string, cerita: string }} Kisah
+ * @typedef {{ nama: string, hp: string, alamat: string }} Kado
  * @typedef {{ nama: string, judul: string, badan: string }} PilihanFont
  * @typedef {{ v: 1, tema: string, font: PilihanFont, agama: string, urutan: string, pria: Mempelai, wanita: Mempelai,
- *   kutipan: string, acara: Acara[], foto: string, lagu: string, musik: string, wa: string, amplop: Amplop[] }} Invitation
+ *   kutipan: string, acara: Acara[], foto: string, lagu: string, musik: string, wa: string, amplop: Amplop[],
+ *   bahasa: string, galeri: string[], kisah: Kisah[], busana: string, warna: { hex: string }[], turut: string,
+ *   siaran: string, kado: Kado, qris: string, tiket: string }} Invitation
  */
 
 // Control characters except tab, newline, and carriage return.
@@ -128,6 +143,28 @@ function jam(value) {
 }
 
 /**
+ * @param {unknown} value username, @username, or profile URL
+ * @returns {string} username without @, or '' when invalid
+ */
+export function namaInstagram(value) {
+  const nama = teks(value, BATAS.url)
+    .replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '')
+    .replace(/^@/, '')
+    .replace(/[/?#].*$/, '');
+  return /^[A-Za-z0-9._]{1,30}$/.test(nama) ? nama : '';
+}
+
+/**
+ * @param {unknown} value one URL per line, or an array of URLs
+ * @returns {string[]} unique https URLs
+ */
+export function daftarFoto(value) {
+  const baris = typeof value === 'string' ? value.split('\n') : value;
+  if (!Array.isArray(baris)) return [];
+  return [...new Set(baris.slice(0, 100).map(safeUrl).filter(Boolean))].slice(0, BATAS.galeri);
+}
+
+/**
  * @param {unknown} value
  * @returns {Mempelai}
  */
@@ -137,6 +174,8 @@ function mempelai(value) {
     nama: teks(src.nama, BATAS.nama),
     panggilan: teks(src.panggilan, BATAS.panggilan),
     ortu: teks(src.ortu, BATAS.ortu),
+    foto: safeUrl(src.foto),
+    ig: namaInstagram(src.ig),
   };
 }
 
@@ -167,6 +206,36 @@ function amplop(src) {
     nomor: teks(src.nomor, BATAS.nomor),
     atasNama: teks(src.atasNama, BATAS.nama),
   };
+}
+
+/**
+ * @param {Record<string, unknown>} src
+ * @returns {Kisah}
+ */
+function kisah(src) {
+  return {
+    judul: teks(src.judul, BATAS.judulKisah),
+    waktu: teks(src.waktu, BATAS.waktuKisah),
+    cerita: teks(src.cerita, BATAS.cerita, true),
+  };
+}
+
+/**
+ * @param {unknown} value
+ * @returns {Kado}
+ */
+function kado(value) {
+  const src = isObject(value) ? value : {};
+  return {
+    nama: teks(src.nama, BATAS.nama),
+    hp: teks(src.hp, BATAS.hp),
+    alamat: teks(src.alamat, BATAS.alamat, true),
+  };
+}
+
+/** @param {unknown} value */
+function warnaHex(value) {
+  return typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value) ? value.toLowerCase() : '';
 }
 
 /**
@@ -205,7 +274,29 @@ export function normalizeInvitation(raw) {
     musik: lagu === LAGU_SENDIRI ? musik : '',
     wa: normalizeWhatsApp(src.wa),
     amplop: daftar(src.amplop, BATAS.amplop).map(amplop),
+    bahasa: pilih(src.bahasa, BAHASA, 'id'),
+    galeri: daftarFoto(src.galeri),
+    kisah: daftar(src.kisah, BATAS.kisah).map(kisah).filter((k) => k.judul || k.waktu || k.cerita),
+    busana: teks(src.busana, BATAS.busana, true),
+    warna: daftar(src.warna, BATAS.warna).map((w) => ({ hex: warnaHex(w.hex) })).filter((w) => w.hex),
+    turut: teks(src.turut, BATAS.turut, true),
+    siaran: safeUrl(src.siaran),
+    kado: kado(src.kado),
+    qris: bacaQris(src.qris)?.teks ?? '',
+    tiket: src.tiket === 'ya' ? 'ya' : '',
   };
+}
+
+/**
+ * Drops empty fields so the link gets shorter; normalizeInvitation restores them.
+ * @param {unknown} nilai
+ * @returns {any}
+ */
+export function ringkas(nilai) {
+  if (Array.isArray(nilai)) return nilai.map(ringkas);
+  if (!isObject(nilai)) return nilai;
+  const isi = Object.entries(nilai).map(([k, v]) => /** @type {const} */ ([k, ringkas(v)]));
+  return Object.fromEntries(isi.filter(([, v]) => !(v === '' || (typeof v === 'object' && Object.keys(v).length === 0))));
 }
 
 /**

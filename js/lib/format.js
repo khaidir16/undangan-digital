@@ -5,54 +5,11 @@ import { teks } from './schema.js';
 
 const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+const HARI_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const BULAN_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const OFFSET_JAM = { WIB: 7, WITA: 8, WIT: 9 };
 const JAM_MS = 3600 * 1000;
 const DURASI_BAWAAN_MS = 2 * JAM_MS;
-
-export const SALAM = Object.freeze({
-  umum: {
-    buka: 'Salam bahagia',
-    pembuka: 'Dengan penuh rasa syukur, kami bermaksud menyelenggarakan pernikahan kami dan mengundang Bapak/Ibu/Saudara/i untuk hadir.',
-    penutup: 'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.',
-    tutup: 'Terima kasih',
-  },
-  islam: {
-    buka: "Assalamu'alaikum Warahmatullahi Wabarakatuh",
-    pembuka: 'Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami dan mengundang Bapak/Ibu/Saudara/i untuk hadir.',
-    penutup: 'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.',
-    tutup: "Wassalamu'alaikum Warahmatullahi Wabarakatuh",
-  },
-  kristen: {
-    buka: 'Salam sejahtera dalam kasih Tuhan Yesus Kristus',
-    pembuka: 'Dengan penuh syukur atas kasih karunia Tuhan, kami bermaksud melangsungkan pemberkatan pernikahan kami dan mengundang Bapak/Ibu/Saudara/i untuk hadir.',
-    penutup: 'Kehadiran serta doa Bapak/Ibu/Saudara/i merupakan berkat bagi kami.',
-    tutup: 'Tuhan memberkati',
-  },
-  katolik: {
-    buka: 'Salam damai dalam kasih Kristus',
-    pembuka: 'Dengan penuh syukur atas rahmat Tuhan, kami bermaksud menerimakan Sakramen Perkawinan dan mengundang Bapak/Ibu/Saudara/i untuk hadir.',
-    penutup: 'Kehadiran serta doa Bapak/Ibu/Saudara/i merupakan berkat bagi kami.',
-    tutup: 'Berkah Dalem',
-  },
-  hindu: {
-    buka: 'Om Swastiastu',
-    pembuka: 'Atas asung kertha wara nugraha Ida Sang Hyang Widhi Wasa, kami bermaksud menyelenggarakan upacara pawiwahan kami dan mengundang Bapak/Ibu/Saudara/i untuk hadir.',
-    penutup: 'Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.',
-    tutup: 'Om Shanti Shanti Shanti Om',
-  },
-  buddha: {
-    buka: 'Namo Buddhaya',
-    pembuka: 'Dengan penuh rasa syukur, kami bermaksud melangsungkan pemberkahan pernikahan kami dan mengundang Bapak/Ibu/Saudara/i untuk hadir.',
-    penutup: 'Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.',
-    tutup: 'Sabbe Satta Bhavantu Sukhitatta',
-  },
-  konghucu: {
-    buka: 'Wei De Dong Tian',
-    pembuka: 'Dengan penuh rasa syukur kehadirat Tian, kami bermaksud melangsungkan pernikahan kami dan mengundang Bapak/Ibu/Saudara/i untuk hadir.',
-    penutup: 'Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.',
-    tutup: 'Shanzai',
-  },
-});
 
 export const PESAN_TAMU_BAWAAN = [
   'Kepada Yth.',
@@ -69,23 +26,41 @@ export const PESAN_TAMU_BAWAAN = [
   '{pasangan}',
 ].join('\n');
 
+export const PESAN_TAMU_INGGRIS = [
+  'Dear {tamu},',
+  '',
+  'We are getting married, and we would be honored to have you celebrate with us.',
+  '',
+  'You can find the full details of the event here:',
+  '{tautan}',
+  '',
+  'Your presence and your blessing would mean a great deal to us.',
+  '',
+  'Thank you.',
+  '{pasangan}',
+].join('\n');
+
 /**
  * @param {string} isoDate YYYY-MM-DD
- * @returns {string} for example "Minggu, 14 Februari 2027"
+ * @param {string} [bahasa]
+ * @returns {string} for example "Minggu, 14 Februari 2027" or "Sunday, 14 February 2027"
  */
-export function formatTanggal(isoDate) {
+export function formatTanggal(isoDate, bahasa = 'id') {
   if (!isoDate) return '';
   const [y, m, d] = isoDate.split('-').map(Number);
   const date = new Date(Date.UTC(y, m - 1, d));
-  return `${HARI[date.getUTCDay()]}, ${d} ${BULAN[m - 1]} ${y}`;
+  const [hari, bulan] = bahasa === 'en' ? [HARI_EN, BULAN_EN] : [HARI, BULAN];
+  return `${hari[date.getUTCDay()]}, ${d} ${bulan[m - 1]} ${y}`;
 }
 
 /**
  * @param {Pick<Acara, 'mulai' | 'selesai' | 'zona'>} acara
+ * @param {string} [bahasa]
  * @returns {string}
  */
-export function formatJam({ mulai, selesai, zona }) {
+export function formatJam({ mulai, selesai, zona }, bahasa = 'id') {
   if (!mulai) return '';
+  if (bahasa === 'en') return selesai ? `${mulai}–${selesai} ${zona}` : `${mulai} ${zona} onwards`;
   const titik = (/** @type {string} */ t) => t.replace(':', '.');
   return selesai ? `${titik(mulai)}–${titik(selesai)} ${zona}` : `${titik(mulai)} ${zona} – selesai`;
 }
@@ -116,7 +91,7 @@ export function eventStartMs({ tanggal, mulai, zona }) {
  * @param {number} ms
  * @returns {string} for example 20270214T010000Z
  */
-function calendarStamp(ms) {
+export function calendarStamp(ms) {
   return new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 }
 
@@ -130,19 +105,27 @@ export function lokasiAcara({ tempat, alamat }) {
 
 /**
  * @param {Acara} acara
+ * @returns {{ mulai: number, selesai: number }} epoch milliseconds
+ */
+export function rentangAcara(acara) {
+  const mulai = eventStartMs(acara);
+  let selesai = acara.selesai ? toEpochMs(acara.tanggal, acara.selesai, acara.zona) : Number.NaN;
+  // An end time at or before the start (e.g. 20.00–01.00) means the event runs past midnight.
+  if (selesai <= mulai) selesai += 24 * JAM_MS;
+  return { mulai, selesai: selesai > mulai ? selesai : mulai + DURASI_BAWAAN_MS };
+}
+
+/**
+ * @param {Acara} acara
  * @param {string} judul event title shown in the calendar
  * @returns {string}
  */
 export function googleCalendarUrl(acara, judul) {
-  const start = eventStartMs(acara);
-  let end = acara.selesai ? toEpochMs(acara.tanggal, acara.selesai, acara.zona) : Number.NaN;
-  // An end time at or before the start (e.g. 20.00–01.00) means the event runs past midnight.
-  if (end <= start) end += 24 * JAM_MS;
-  if (!(end > start)) end = start + DURASI_BAWAAN_MS;
+  const { mulai, selesai } = rentangAcara(acara);
   const params = new URLSearchParams({
     action: 'TEMPLATE',
     text: judul,
-    dates: `${calendarStamp(start)}/${calendarStamp(end)}`,
+    dates: `${calendarStamp(mulai)}/${calendarStamp(selesai)}`,
     location: lokasiAcara(acara),
   });
   return `https://calendar.google.com/calendar/render?${params}`;
@@ -200,22 +183,36 @@ export function namaPendek(m, cadangan = '') {
   return m.panggilan || m.nama.split(' ')[0] || cadangan;
 }
 
-const LABEL_KEHADIRAN = { hadir: 'Hadir', tidak: 'Tidak dapat hadir', ragu: 'Masih ragu' };
+const TEKS_RSVP = {
+  id: {
+    status: { hadir: 'Hadir', tidak: 'Tidak dapat hadir', ragu: 'Masih ragu' },
+    orang: 'orang',
+    buka: (/** @type {string} */ pasangan, /** @type {string} */ tamu) =>
+      `Halo ${pasangan}, saya ${tamu} ingin mengonfirmasi kehadiran di acara pernikahan kalian.`,
+    kehadiran: 'Kehadiran',
+    ucapan: 'Ucapan dan doa',
+  },
+  en: {
+    status: { hadir: 'Attending', tidak: 'Unable to attend', ragu: 'Not sure yet' },
+    orang: 'guest(s)',
+    buka: (/** @type {string} */ pasangan, /** @type {string} */ tamu) =>
+      `Hello ${pasangan}, this is ${tamu}. I would like to reply to your wedding invitation.`,
+    kehadiran: 'Attendance',
+    ucapan: 'Message',
+  },
+};
 
 /**
  * @param {string} nomor WhatsApp number in 62 form
- * @param {{ tamu: string, kehadiran: string, jumlah: number, ucapan: string, pasangan: string }} rsvp
+ * @param {{ tamu: string, kehadiran: string, jumlah: number, ucapan: string, pasangan: string, bahasa?: string }} rsvp
  * @returns {string}
  */
-export function rsvpWhatsAppUrl(nomor, { tamu, kehadiran, jumlah, ucapan, pasangan }) {
-  const label = LABEL_KEHADIRAN[/** @type {keyof typeof LABEL_KEHADIRAN} */ (kehadiran)] ?? LABEL_KEHADIRAN.ragu;
-  const status = kehadiran === 'hadir' ? `${label} (${jumlah} orang)` : label;
-  const baris = [
-    `Halo ${pasangan}, saya ${tamu} ingin mengonfirmasi kehadiran di acara pernikahan kalian.`,
-    '',
-    `Kehadiran: ${status}`,
-  ];
-  if (ucapan) baris.push(`Ucapan dan doa: ${ucapan}`);
+export function rsvpWhatsAppUrl(nomor, { tamu, kehadiran, jumlah, ucapan, pasangan, bahasa = 'id' }) {
+  const t = bahasa === 'en' ? TEKS_RSVP.en : TEKS_RSVP.id;
+  const label = t.status[/** @type {keyof typeof t.status} */ (kehadiran)] ?? t.status.ragu;
+  const status = kehadiran === 'hadir' ? `${label} (${jumlah} ${t.orang})` : label;
+  const baris = [t.buka(pasangan, tamu), '', `${t.kehadiran}: ${status}`];
+  if (ucapan) baris.push(`${t.ucapan}: ${ucapan}`);
   return `https://wa.me/${nomor}?${new URLSearchParams({ text: baris.join('\n') })}`;
 }
 
