@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   TEMPLAT, KATEGORI, ORNAMEN, SUDUT, POLA, SAMPUL, FONT, JENIS_FONT,
-  cariTemplat, denganFont, tokenWarna, rasioKontras, urlFont, variabelCss,
+  cariTemplat, denganFont, saranDesain, tokenWarna, rasioKontras, urlFont, variabelCss,
 } from '../js/lib/templat.js';
 
 const HEX = /^#[0-9a-f]{6}$/;
@@ -97,4 +97,46 @@ test('denganFont mengabaikan nama font asing dan mempertahankan gaya miring bawa
   const asal = cariTemplat('minimal');
   assert.deepEqual(denganFont(asal, { nama: 'Comic Sans', judul: '', badan: '' }).font, asal.font);
   assert.equal(denganFont(asal, undefined), asal);
+});
+
+/** Deterministic generator (mulberry32) so the suggestion tests are repeatable. */
+function acakTetap(benih) {
+  let a = benih;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+test('saranDesain memasangkan font skrip, serif, dan sans pada template yang dikenal', () => {
+  const acak = acakTetap(7);
+  for (let i = 0; i < 300; i += 1) {
+    const { tema, font } = saranDesain(acak);
+    assert.equal(cariTemplat(tema).id, tema);
+    assert.equal(FONT[font.nama].jenis, 'skrip');
+    assert.equal(FONT[font.judul].jenis, 'serif');
+    assert.equal(FONT[font.badan].jenis, 'sans');
+  }
+});
+
+test('saranDesain tidak mengulang template yang sedang dipakai', () => {
+  const acak = acakTetap(11);
+  for (let i = 0; i < 200; i += 1) assert.notEqual(saranDesain(acak, 'sage-botani').tema, 'sage-botani');
+  // A generator stuck at one value must still move away from the current template.
+  assert.notEqual(saranDesain(() => 0, TEMPLAT[0].id).tema, TEMPLAT[0].id);
+});
+
+test('saranDesain menjangkau banyak template dan font', () => {
+  const acak = acakTetap(3);
+  const tema = new Set();
+  const nama = new Set();
+  for (let i = 0; i < 500; i += 1) {
+    const s = saranDesain(acak);
+    tema.add(s.tema);
+    nama.add(s.font.nama);
+  }
+  assert.ok(tema.size >= 45, `hanya ${tema.size} template`);
+  assert.ok(nama.size >= 35, `hanya ${nama.size} font nama`);
 });

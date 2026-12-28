@@ -384,3 +384,23 @@ export function denganFont(tp, pilihan) {
 export function fontTemplat(/** @type {Templat} */ tp) {
   return [tp.font.nama, tp.font.judul, tp.font.badan];
 }
+
+/** Picks one item; `acak` returns a number in [0, 1) like Math.random. */
+const pilihSatu = (/** @type {readonly string[]} */ daftar, /** @type {() => number} */ acak) =>
+  daftar[Math.min(daftar.length - 1, Math.floor(acak() * daftar.length))];
+
+/**
+ * Random template with a script name font, a serif heading, and a sans-serif body,
+ * the usual pairing for wedding stationery. Never returns the template in `sekarang`.
+ * @param {() => number} [acak]
+ * @param {string} [sekarang] ID of the template in use
+ * @returns {{ tema: string, font: { nama: string, judul: string, badan: string } }}
+ */
+export function saranDesain(acak = Math.random, sekarang = '') {
+  const kandidat = ID_TEMPLAT.filter((id) => id !== sekarang);
+  const jenis = (/** @type {string} */ j) => ID_FONT.filter((n) => FONT[n].jenis === j);
+  return {
+    tema: pilihSatu(kandidat, acak),
+    font: { nama: pilihSatu(jenis('skrip'), acak), judul: pilihSatu(jenis('serif'), acak), badan: pilihSatu(jenis('sans'), acak) },
+  };
+}
