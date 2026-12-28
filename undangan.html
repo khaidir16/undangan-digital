@@ -16,6 +16,7 @@
   <link id="font-templat" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Josefin+Sans:wght@300;400;600&display=swap">
   <link rel="stylesheet" href="css/templat.css">
   <link rel="stylesheet" href="css/undangan.css">
+  <link rel="stylesheet" href="css/undangan-isi.css">
   <link rel="stylesheet" href="css/animasi.css">
 </head>
 <body data-ornamen="klasik" data-sudut="none" data-pola="polos" data-sampul="tengah">
@@ -32,7 +33,7 @@
     <span class="sudut sudut-b" aria-hidden="true"></span>
     <div class="sampul-isi">
       <p id="monogram" class="monogram" aria-hidden="true"><span></span></p>
-      <p class="label-kecil">Undangan Pernikahan</p>
+      <p class="label-kecil" data-t="judulHalaman">Undangan Pernikahan</p>
       <div class="ornamen" aria-hidden="true"></div>
       <h1 id="sampul-nama" class="nama-skrip">
         <span id="sampul-nama1"></span>
@@ -41,11 +42,11 @@
       </h1>
       <p id="sampul-tanggal" class="sampul-tanggal"></p>
       <div id="kepada" class="kepada" hidden>
-        <p class="label-kecil">Kepada Yth.</p>
-        <p class="label-kecil">Bapak/Ibu/Saudara/i</p>
+        <p class="label-kecil" data-t="kepada">Kepada Yth.</p>
+        <p class="label-kecil" data-t="sapaan">Bapak/Ibu/Saudara/i</p>
         <p id="nama-tamu" class="nama-tamu"></p>
       </div>
-      <button id="tombol-buka" class="tombol" type="button">Buka Undangan</button>
+      <button id="tombol-buka" class="tombol" type="button" data-t="buka">Buka Undangan</button>
     </div>
   </section>
 
@@ -58,57 +59,95 @@
       </figure>
     </section>
 
-    <section class="bagian" aria-label="Mempelai">
+    <section id="bagian-mempelai" class="bagian" aria-label="Mempelai" data-t-label="mempelai">
       <div id="daftar-mempelai" class="daftar-mempelai"></div>
     </section>
 
-    <section id="bagian-kutipan" class="bagian" aria-label="Kutipan" hidden>
+    <section id="bagian-kutipan" class="bagian" aria-label="Kutipan" data-t-label="kutipan" hidden>
       <div class="ornamen" aria-hidden="true"></div>
       <blockquote id="kutipan" class="kutipan"></blockquote>
     </section>
 
+    <section id="bagian-kisah" class="bagian" aria-labelledby="judul-kisah" hidden>
+      <h2 id="judul-kisah" data-t="kisah">Kisah Kami</h2>
+      <ol id="daftar-kisah" class="daftar-kisah"></ol>
+    </section>
+
     <section id="bagian-hitung" class="bagian" aria-labelledby="judul-hitung" hidden>
-      <h2 id="judul-hitung">Menuju Hari Bahagia</h2>
+      <h2 id="judul-hitung" data-t="hitung">Menuju Hari Bahagia</h2>
       <div id="hitung-mundur" class="hitung-mundur" role="timer">
-        <div><span id="hitung-hari">0</span><small>Hari</small></div>
-        <div><span id="hitung-jam">0</span><small>Jam</small></div>
-        <div><span id="hitung-menit">0</span><small>Menit</small></div>
-        <div><span id="hitung-detik">0</span><small>Detik</small></div>
+        <div><span id="hitung-hari">0</span><small data-t="hari">Hari</small></div>
+        <div><span id="hitung-jam">0</span><small data-t="jam">Jam</small></div>
+        <div><span id="hitung-menit">0</span><small data-t="menit">Menit</small></div>
+        <div><span id="hitung-detik">0</span><small data-t="detik">Detik</small></div>
       </div>
-      <p id="sudah-lewat" hidden>Acara telah berlangsung. Terima kasih atas doa dan restunya.</p>
+      <p id="sudah-lewat" hidden data-t="lewat">Acara telah berlangsung. Terima kasih atas doa dan restunya.</p>
     </section>
 
     <section id="bagian-acara" class="bagian" aria-labelledby="judul-acara" hidden>
-      <h2 id="judul-acara">Waktu dan Tempat</h2>
+      <h2 id="judul-acara" data-t="acara">Waktu dan Tempat</h2>
       <div id="daftar-acara" class="daftar-kartu"></div>
     </section>
 
+    <section id="bagian-siaran" class="bagian" aria-labelledby="judul-siaran" hidden>
+      <h2 id="judul-siaran" data-t="siaran">Siaran Langsung</h2>
+      <p data-t="siaranIsi">Bagi Anda yang berhalangan hadir, acara dapat disaksikan secara langsung.</p>
+      <a id="tautan-siaran" class="tombol" target="_blank" rel="noopener noreferrer"></a>
+    </section>
+
+    <section id="bagian-busana" class="bagian" aria-labelledby="judul-busana" hidden>
+      <h2 id="judul-busana" data-t="busana">Busana Tamu</h2>
+      <p id="teks-busana" class="multibaris"></p>
+      <ul id="warna-busana" class="warna-busana" aria-label="Warna busana" data-t-label="warnaBusana"></ul>
+    </section>
+
+    <section id="bagian-galeri" class="bagian" aria-labelledby="judul-galeri" hidden>
+      <h2 id="judul-galeri" data-t="galeri">Galeri Foto</h2>
+      <div id="daftar-galeri" class="galeri"></div>
+    </section>
+
     <section id="bagian-rsvp" class="bagian" aria-labelledby="judul-rsvp" hidden>
-      <h2 id="judul-rsvp">Konfirmasi Kehadiran</h2>
-      <p>Mohon kabari kami lewat WhatsApp apakah Anda dapat hadir.</p>
+      <h2 id="judul-rsvp" data-t="rsvp">Konfirmasi Kehadiran</h2>
+      <p data-t="rsvpIsi">Mohon kabari kami lewat WhatsApp apakah Anda dapat hadir.</p>
       <form id="form-rsvp" class="form-rsvp kartu">
-        <label for="rsvp-nama">Nama</label>
+        <label for="rsvp-nama" data-t="nama">Nama</label>
         <input id="rsvp-nama" name="nama" required maxlength="80" autocomplete="name">
         <fieldset>
-          <legend>Kehadiran</legend>
-          <label class="pilihan"><input type="radio" name="kehadiran" value="hadir" checked> Hadir</label>
-          <label class="pilihan"><input type="radio" name="kehadiran" value="tidak"> Tidak dapat hadir</label>
-          <label class="pilihan"><input type="radio" name="kehadiran" value="ragu"> Masih ragu</label>
+          <legend data-t="kehadiran">Kehadiran</legend>
+          <label class="pilihan"><input type="radio" name="kehadiran" value="hadir" checked> <span data-t="hadir">Hadir</span></label>
+          <label class="pilihan"><input type="radio" name="kehadiran" value="tidak"> <span data-t="tidakHadir">Tidak dapat hadir</span></label>
+          <label class="pilihan"><input type="radio" name="kehadiran" value="ragu"> <span data-t="ragu">Masih ragu</span></label>
         </fieldset>
-        <label for="rsvp-jumlah">Jumlah orang yang hadir</label>
+        <label for="rsvp-jumlah" data-t="jumlah">Jumlah orang yang hadir</label>
         <select id="rsvp-jumlah" name="jumlah">
           <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option>
         </select>
-        <label for="rsvp-ucapan">Ucapan dan doa (opsional)</label>
+        <label for="rsvp-ucapan" data-t="ucapan">Ucapan dan doa (opsional)</label>
         <textarea id="rsvp-ucapan" name="ucapan" rows="3" maxlength="500"></textarea>
-        <button class="tombol" type="submit">Kirim lewat WhatsApp</button>
+        <button class="tombol" type="submit" data-t="kirim">Kirim lewat WhatsApp</button>
       </form>
     </section>
 
+    <section id="bagian-tiket" class="bagian" aria-labelledby="judul-tiket" hidden>
+      <h2 id="judul-tiket" data-t="tiket">Kode Kehadiran</h2>
+      <p data-t="tiketIsi">Tunjukkan kode ini kepada penerima tamu saat Anda tiba.</p>
+      <div class="kartu kartu-tiket">
+        <div id="gambar-tiket"></div>
+        <p id="nama-tiket" class="nama-tamu"></p>
+      </div>
+    </section>
+
     <section id="bagian-amplop" class="bagian" aria-labelledby="judul-amplop" hidden>
-      <h2 id="judul-amplop">Amplop Digital</h2>
-      <p>Doa restu Anda adalah hadiah terindah bagi kami. Jika ingin memberikan tanda kasih, Anda dapat mengirimkannya melalui:</p>
+      <h2 id="judul-amplop" data-t="amplop">Amplop Digital</h2>
+      <p data-t="amplopIsi">Doa restu Anda adalah hadiah terindah bagi kami. Jika ingin memberikan tanda kasih, Anda dapat mengirimkannya melalui:</p>
       <div id="daftar-amplop" class="daftar-kartu"></div>
+      <article id="kartu-qris" class="kartu kartu-amplop" hidden></article>
+      <article id="kartu-kado" class="kartu kartu-amplop" hidden></article>
+    </section>
+
+    <section id="bagian-turut" class="bagian" aria-labelledby="judul-turut" hidden>
+      <h2 id="judul-turut" data-t="turut">Turut Mengundang</h2>
+      <p id="teks-turut" class="multibaris"></p>
     </section>
 
     <section class="bagian penutup" aria-labelledby="salam-tutup">
@@ -119,13 +158,29 @@
     </section>
 
     <footer class="kaki">
-      <p>Dibuat gratis dengan <a href="./">Undangan Digital Gratis</a></p>
+      <p><span data-t="dibuat">Dibuat gratis dengan</span> <a href="./">Undangan Digital Gratis</a></p>
       <p id="kredit-lagu" class="kredit-lagu"></p>
     </footer>
   </main>
 
+  <dialog id="layar-foto" class="layar-foto" aria-label="Galeri Foto" data-t-label="galeri">
+    <img id="layar-gambar" alt="" referrerpolicy="no-referrer">
+    <p id="layar-hitung" aria-live="polite"></p>
+    <button id="layar-kiri" type="button" aria-label="Foto sebelumnya" data-t-label="sebelumnya">‹</button>
+    <button id="layar-kanan" type="button" aria-label="Foto berikutnya" data-t-label="berikutnya">›</button>
+    <button id="layar-tutup" type="button" aria-label="Tutup" data-t-label="tutup">×</button>
+  </dialog>
+
+  <nav id="navigasi" class="navigasi" aria-label="Bagian undangan" data-t-label="navigasi">
+    <button type="button" data-ke="bagian-mempelai"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="14" r="5.5"/><circle cx="15.5" cy="14" r="5.5"/><path d="M7.5 5 9 7.5 10.5 5 9 3.8z"/></svg><span data-t="mempelai">Mempelai</span></button>
+    <button type="button" data-ke="bagian-acara"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg><span data-t="navAcara">Acara</span></button>
+    <button type="button" data-ke="bagian-galeri"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4 3.5 3 3-2.5L20 17"/></svg><span data-t="navGaleri">Galeri</span></button>
+    <button type="button" data-ke="bagian-rsvp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v11H8.5L4 20.5z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span data-t="navRsvp">Hadir</span></button>
+    <button type="button" data-ke="bagian-amplop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1"/><path d="M3 7h18v3H3zM12 7v13M12 7C9 7 7.5 5.800 8 4.500S11 3.500 12 7c1-3.500 3.500-3.800 4-2.500S15 7 12 7"/></svg><span data-t="navKado">Kado</span></button>
+  </nav>
+
   <audio id="musik" loop preload="auto"></audio>
-  <button id="tombol-musik" class="tombol-musik" type="button" aria-label="Putar atau jeda musik" aria-pressed="false" hidden>♪</button>
+  <button id="tombol-musik" class="tombol-musik" type="button" aria-label="Putar atau jeda musik" data-t-label="musik" aria-pressed="false" hidden>♪</button>
   <p id="notifikasi" class="notifikasi" role="status" aria-live="polite"></p>
 
   <script type="module" src="js/undangan.js"></script>

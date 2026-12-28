@@ -1,7 +1,6 @@
 import { decodeData, LinkError } from './lib/codec.js';
 import { normalizeInvitation } from './lib/schema.js';
 import {
-  SALAM,
   bacaHash,
   eventStartMs,
   formatJam,
@@ -15,14 +14,20 @@ import {
   namaPendek,
   rsvpWhatsAppUrl,
 } from './lib/format.js';
-import { el, salinDanBeriTahu, terapkanTemplat } from './lib/dom.js';
+import { kamus, salam } from './lib/bahasa.js';
+import { el, terapkanTemplat, unduh } from './lib/dom.js';
+import { buatIcs } from './lib/kalender.js';
 import { JEDA_GERBANG_MS, mainkanPembuka, tanpaGerak } from './pembuka.js';
 import { kreditLagu, sumberMusik } from './lib/lagu.js';
 import { cariTemplat, denganFont, fontTemplat, urlFont } from './lib/templat.js';
+import { pasangGaleri, renderGaleri } from './undangan-galeri.js';
+import { renderAmplop, renderBusana, renderKisah, renderSiaran, renderTiket, renderTurut } from './undangan-isi.js';
+import { pasangNavigasi, perbaruiNavigasi } from './undangan-navigasi.js';
 
 /** @typedef {import('./lib/schema.js').Invitation} Invitation */
 /** @typedef {import('./lib/schema.js').Acara} Acara */
 /** @typedef {import('./lib/schema.js').Mempelai} Mempelai */
+/** @typedef {import('./lib/bahasa.js').Kamus} Kamus */
 
 const $ = (/** @type {string} */ id) => /** @type {HTMLElement} */ (document.getElementById(id));
 
@@ -62,13 +67,14 @@ function tampilkanGalat(pesan) {
 /**
  * @param {Invitation} inv
  * @param {string} tamu
+ * @param {Kamus} t
  */
-function renderSampul(inv, tamu) {
+function renderSampul(inv, tamu, t) {
   const [a, b] = urutanMempelai(inv);
-  $('sampul-nama1').textContent = namaPendek(a.data, a.peran === 'pria' ? 'Mempelai Pria' : 'Mempelai Wanita');
-  $('sampul-nama2').textContent = namaPendek(b.data, b.peran === 'pria' ? 'Mempelai Pria' : 'Mempelai Wanita');
+  $('sampul-nama1').textContent = namaPendek(a.data, t[a.peran]);
+  $('sampul-nama2').textContent = namaPendek(b.data, t[b.peran]);
   const pertama = acaraBertanggal(inv)[0];
-  $('sampul-tanggal').textContent = pertama ? formatTanggal(pertama.tanggal) : '';
+  $('sampul-tanggal').textContent = pertama ? formatTanggal(pertama.tanggal, inv.bahasa) : '';
   $('kepada').hidden = !tamu;
   $('nama-tamu').textContent = tamu;
 
@@ -98,13 +104,28 @@ function terapkanTampilan(inv) {
   if (link.href !== url) link.href = url;
 }
 
+/**
+ * @param {string} bahasa
+ * @param {Kamus} t
+ */
+function terapkanBahasa(bahasa, t) {
+  document.documentElement.lang = bahasa;
+  for (const node of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[data-t]'))) {
+    node.textContent = t[/** @type {keyof Kamus} */ (node.dataset.t)];
+  }
+  for (const node of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[data-t-label]'))) {
+    node.setAttribute('aria-label', t[/** @type {keyof Kamus} */ (node.dataset.tLabel)]);
+  }
+  /** @type {HTMLImageElement} */ ($('foto')).alt = t.fotoPasangan;
+}
+
 /** @param {Invitation} inv */
 function renderSalam(inv) {
-  const salam = SALAM[/** @type {keyof typeof SALAM} */ (inv.agama)];
-  $('salam-buka').textContent = salam.buka;
-  $('kalimat-pembuka').textContent = salam.pembuka;
-  $('kalimat-penutup').textContent = salam.penutup;
-  $('salam-tutup').textContent = salam.tutup;
+  const kalimat = salam(inv.bahasa, inv.agama);
+  $('salam-buka').textContent = kalimat.buka;
+  $('kalimat-pembuka').textContent = kalimat.pembuka;
+  $('kalimat-penutup').textContent = kalimat.penutup;
+  $('salam-tutup').textContent = kalimat.tutup;
   $('penutup-nama').textContent = namaPasangan(inv);
 
   const foto = /** @type {HTMLImageElement} */ ($('foto'));
@@ -115,15 +136,34 @@ function renderSalam(inv) {
   }
 }
 
-/** @param {Invitation} inv */
-function renderMempelai(inv) {
+/**
+ * @param {Mempelai} data
+ * @param {string} nama
+ * @param {Kamus} t
+ * @returns {HTMLElement}
+ */
+function fotoMempelai(data, nama, t) {
+  const img = el('img', { attrs: { alt: `${t.foto} ${nama}`, decoding: 'async', referrerpolicy: 'no-referrer' } });
+  const bingkai = el('div', { className: 'foto-mempelai' }, [img]);
+  img.addEventListener('error', () => bingkai.remove());
+  img.setAttribute('src', data.foto);
+  return bingkai;
+}
+
+/**
+ * @param {Invitation} inv
+ * @param {Kamus} t
+ */
+function renderMempelai(inv, t) {
   const kartu = urutanMempelai(inv).map(({ data, peran }) => {
-    const label = peran === 'pria' ? 'Putra dari' : 'Putri dari';
-    const fallback = peran === 'pria' ? 'Mempelai Pria' : 'Mempelai Wanita';
+    const nama = data.nama || t[peran];
+    const instagram = { href: `https://www.instagram.com/${data.ig}/`, target: '_blank', rel: 'noopener noreferrer' };
     return el('article', { className: 'mempelai' }, [
-      el('p', { className: 'nama-skrip', text: namaPendek(data, fallback) }),
-      el('h3', { className: 'nama-lengkap', text: data.nama || fallback }),
-      ...(data.ortu ? [el('p', { className: 'label-kecil', text: label }), el('p', { className: 'ortu', text: data.ortu })] : []),
+      ...(data.foto ? [fotoMempelai(data, nama, t)] : []),
+      el('p', { className: 'nama-skrip', text: namaPendek(data, t[peran]) }),
+      el('h3', { className: 'nama-lengkap', text: nama }),
+      ...(data.ortu ? [el('p', { className: 'label-kecil', text: peran === 'pria' ? t.putra : t.putri }), el('p', { className: 'ortu', text: data.ortu })] : []),
+      ...(data.ig ? [el('a', { className: 'instagram', text: `Instagram @${data.ig}`, attrs: instagram })] : []),
     ]);
   });
   $('daftar-mempelai').replaceChildren(kartu[0], el('p', { className: 'dan-besar', text: '&', attrs: { 'aria-hidden': 'true' } }), kartu[1]);
@@ -161,16 +201,19 @@ function renderHitungMundur(inv) {
 /**
  * @param {Acara} acara
  * @param {string} pasangan
+ * @param {string} bahasa
+ * @param {Kamus} t
  * @returns {HTMLElement}
  */
-function kartuAcara(acara, pasangan) {
-  const judul = acara.judul || 'Acara';
+function kartuAcara(acara, pasangan, bahasa, t) {
+  const judul = acara.judul || t.acaraTanpaNama;
+  const judulKalender = `${judul} ${pasangan}`.trim();
   const lokasi = lokasiAcara(acara);
   const isi = [
     el('h3', { text: judul }),
-    el('p', { className: 'tanggal', text: formatTanggal(acara.tanggal) }),
+    el('p', { className: 'tanggal', text: formatTanggal(acara.tanggal, bahasa) }),
   ];
-  const jam = formatJam(acara);
+  const jam = formatJam(acara, bahasa);
   if (jam) isi.push(el('p', { className: 'jam', text: jam }));
   if (acara.tempat) isi.push(el('p', { className: 'tempat', text: acara.tempat }));
   if (acara.alamat) isi.push(el('p', { className: 'alamat', text: acara.alamat }));
@@ -179,7 +222,7 @@ function kartuAcara(acara, pasangan) {
       className: 'peta',
       attrs: {
         src: mapsEmbedUrl(acara),
-        title: `Peta lokasi ${judul}`,
+        title: `${t.petaLokasi} ${judul}`,
         loading: 'lazy',
         referrerpolicy: 'no-referrer-when-downgrade',
       },
@@ -187,39 +230,31 @@ function kartuAcara(acara, pasangan) {
   }
   const tombol = [];
   if (lokasi || acara.peta) {
-    tombol.push(el('a', { className: 'tombol tombol-garis', text: 'Buka Peta', attrs: { href: mapsLinkUrl(acara), target: '_blank', rel: 'noopener noreferrer' } }));
+    tombol.push(el('a', { className: 'tombol tombol-garis', text: t.bukaPeta, attrs: { href: mapsLinkUrl(acara), target: '_blank', rel: 'noopener noreferrer' } }));
   }
   tombol.push(el('a', {
     className: 'tombol tombol-garis',
-    text: 'Simpan ke Kalender',
-    attrs: { href: googleCalendarUrl(acara, `${judul} ${pasangan}`.trim()), target: '_blank', rel: 'noopener noreferrer' },
+    text: t.googleKalender,
+    attrs: { href: googleCalendarUrl(acara, judulKalender), target: '_blank', rel: 'noopener noreferrer' },
   }));
+  const ics = el('button', { className: 'tombol tombol-garis', text: t.berkasKalender, attrs: { type: 'button' } });
+  ics.addEventListener('click', () => {
+    unduh('acara.ics', new Blob([buatIcs(acara, judulKalender, Date.now())], { type: 'text/calendar;charset=utf-8' }));
+  });
+  tombol.push(ics);
   isi.push(el('div', { className: 'baris-tombol' }, tombol));
   return el('article', { className: 'kartu kartu-acara' }, isi);
 }
 
-/** @param {Invitation} inv */
-function renderAcara(inv) {
+/**
+ * @param {Invitation} inv
+ * @param {Kamus} t
+ */
+function renderAcara(inv, t) {
   const daftar = acaraBertanggal(inv);
   $('bagian-acara').hidden = daftar.length === 0;
   const pasangan = namaPasangan(inv);
-  $('daftar-acara').replaceChildren(...daftar.map((a) => kartuAcara(a, pasangan)));
-}
-
-/** @param {Invitation} inv */
-function renderAmplop(inv) {
-  const daftar = inv.amplop.filter((a) => a.nomor);
-  $('bagian-amplop').hidden = daftar.length === 0;
-  $('daftar-amplop').replaceChildren(...daftar.map((a) => {
-    const tombol = el('button', { className: 'tombol tombol-garis', text: 'Salin nomor', attrs: { type: 'button' } });
-    tombol.addEventListener('click', () => salinDanBeriTahu(a.nomor.replace(/[\s-]/g, ''), 'Nomor tersalin.'));
-    return el('article', { className: 'kartu kartu-amplop' }, [
-      el('p', { className: 'bank', text: a.bank || 'Rekening' }),
-      el('p', { className: 'nomor', text: a.nomor }),
-      ...(a.atasNama ? [el('p', { className: 'label-kecil', text: `a.n. ${a.atasNama}` })] : []),
-      tombol,
-    ]);
-  }));
+  $('daftar-acara').replaceChildren(...daftar.map((a) => kartuAcara(a, pasangan, inv.bahasa, t)));
 }
 
 /**
@@ -240,7 +275,7 @@ function renderMusik(inv, preview) {
   const audio = /** @type {HTMLAudioElement} */ ($('musik'));
   const sumber = preview ? '' : sumberMusik(inv);
   const kredit = kreditLagu(inv.lagu);
-  $('kredit-lagu').textContent = kredit ? `Musik: ${kredit}` : '';
+  $('kredit-lagu').textContent = kredit ? `${inv.bahasa === 'en' ? 'Music' : 'Musik'}: ${kredit}` : '';
   $('tombol-musik').hidden = !sumber;
   if (!sumber) {
     audio.pause();
@@ -257,21 +292,30 @@ function renderMusik(inv, preview) {
  */
 function render(inv, tamu, preview) {
   state.inv = inv;
+  const t = kamus(inv.bahasa);
   terapkanTampilan(inv);
+  terapkanBahasa(inv.bahasa, t);
   document.body.classList.toggle('pratinjau', preview);
-  document.title = `Undangan Pernikahan ${namaPasangan(inv)}`.trim();
+  document.title = `${t.judulHalaman} ${namaPasangan(inv)}`.trim();
   $('galat').hidden = true;
   $('sampul').hidden = false;
   $('isi').hidden = false;
   document.body.classList.toggle('terkunci', !preview && !document.body.classList.contains('terbuka'));
 
-  renderSampul(inv, tamu);
+  renderSampul(inv, tamu, t);
   renderSalam(inv);
-  renderMempelai(inv);
+  renderMempelai(inv, t);
+  renderKisah(inv);
   renderHitungMundur(inv);
-  renderAcara(inv);
+  renderAcara(inv, t);
+  renderSiaran(inv, t);
+  renderBusana(inv);
+  renderGaleri(inv.galeri, t);
   renderRsvp(inv, tamu);
-  renderAmplop(inv);
+  renderTiket(inv, tamu, t);
+  renderAmplop(inv, t);
+  renderTurut(inv);
+  perbaruiNavigasi();
   renderMusik(inv, preview);
 }
 
@@ -375,6 +419,7 @@ function pasangPeristiwa() {
       jumlah: Number(form.get('jumlah') ?? 1),
       ucapan: String(form.get('ucapan') ?? '').trim().slice(0, 500),
       pasangan: namaPasangan(inv),
+      bahasa: inv.bahasa,
     });
     window.open(url, '_blank', 'noopener');
   });
@@ -383,5 +428,7 @@ function pasangPeristiwa() {
 }
 
 pasangPeristiwa();
+pasangGaleri();
+pasangNavigasi();
 pasangAnimasiMuncul();
 muat();
