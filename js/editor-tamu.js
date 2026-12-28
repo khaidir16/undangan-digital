@@ -2,7 +2,7 @@ import { BASIS_TAMU, BASIS_UNDANGAN } from './lib/alamat.js';
 import { encodeData } from './lib/codec.js';
 import { el, notifikasi, salinDanBeriTahu, unduh } from './lib/dom.js';
 import { PESAN_TAMU_BAWAAN, PESAN_TAMU_INGGRIS, isiPesanTamu, namaPasangan, tautanTamu } from './lib/format.js';
-import { buatCsv, kunciTamu, uraiTamu } from './lib/tamu.js';
+import { MAKS_TAMU, barisDilewati, buatCsv, kunciTamu, uraiTamu } from './lib/tamu.js';
 import { kodeUndangan } from './lib/tiket.js';
 
 /** @typedef {import('./lib/tamu.js').Tamu} Tamu */
@@ -91,6 +91,9 @@ export function perbaruiTamu(baru) {
   const semua = daftarTamu();
   const tampil = baru.errors.length ? [] : semua;
   const sudah = tampil.filter((t) => terkirim.has(kunciTamu(t.nama))).length;
+  const dilewati = barisDilewati(inputTamu.value);
+  $('info-tamu').hidden = dilewati === 0;
+  $('info-tamu').textContent = `${dilewati} baris dilewati karena namanya kembar, kosong, atau melebihi ${MAKS_TAMU} tamu. Bedakan nama yang sama, misalnya dengan nama kota.`;
   $('alat-tamu').hidden = tampil.length === 0;
   $('jumlah-tamu').textContent = `${tampil.length} tamu, ${sudah} sudah dikirimi`;
   const daftar = $('hasil-tamu');

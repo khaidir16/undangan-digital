@@ -44,7 +44,9 @@ export function perbaruiInfoLagu() {
   $('info-musik').textContent = salah && url ? 'Tautan harus diawali https:// dan lengkap.' : PETUNJUK_TAUTAN;
   $('info-musik').classList.toggle('peringatan', salah && Boolean(url));
   $('musik').setAttribute('aria-invalid', String(salah && Boolean(url)));
-  /** @type {HTMLButtonElement} */ ($('dengar-lagu')).disabled = !sumberTerpilih();
+  const adaSumber = Boolean(sumberTerpilih());
+  /** @type {HTMLButtonElement} */ ($('dengar-lagu')).disabled = !adaSumber;
+  if (!adaSumber) /** @type {HTMLAudioElement} */ ($('contoh-lagu')).pause();
   const kredit = kreditLagu(lagu);
   $('kredit-lagu').textContent = kredit ? `Rekaman: ${kredit}.` : '';
 }

@@ -1,6 +1,6 @@
 import { TAMU_CONTOH, undanganContoh } from './contoh.js';
 import { pasangBerkas } from './editor-berkas.js';
-import { bacaFormulir, isiFormulir, pasangFormulir, perbaruiInfoFormulir } from './editor-formulir.js';
+import { adaIsian, bacaFormulir, isiFormulir, pasangFormulir, perbaruiInfoFormulir } from './editor-formulir.js';
 import { pasangLagu, perbaruiInfoLagu, renderPilihanLagu } from './editor-lagu.js';
 import { pasangQris, perbaruiInfoQris } from './editor-qris.js';
 import { bacaTamu, daftarTamu, isiTamu, pasangTamu, perbaruiTamu } from './editor-tamu.js';
@@ -120,8 +120,20 @@ function perbaruiBagikan() {
 
 /* ---------- Actions ---------- */
 
+/**
+ * @param {Record<string, any>} data
+ * @returns {boolean} false when the visitor wants to keep what is in the form
+ */
+function gantiIsian(data) {
+  const sidik = (/** @type {unknown} */ isi) => JSON.stringify(ringkas(normalizeInvitation(isi)));
+  const berbeda = sidik(data) !== sidik(bacaFormulir());
+  if (berbeda && adaIsian() && !confirm('Isi formulir sekarang akan diganti. Lanjutkan?')) return false;
+  isiFormulir(data);
+  return true;
+}
+
 function isiContoh() {
-  isiFormulir(undanganContoh());
+  if (!gantiIsian(undanganContoh())) return;
   if (!daftarTamu().length) isiTamu({ ...bacaTamu(), tamu: TAMU_CONTOH });
   jadwalkanPembaruan();
   notifikasi('Contoh terisi. Ganti dengan data Anda.');
@@ -134,12 +146,16 @@ function kosongkan() {
   jadwalkanPembaruan();
 }
 
-/** @param {string} hash */
+/**
+ * @param {string} hash
+ * @returns {Promise<boolean>} whether the form now holds the invitation from the link
+ */
 async function muatDariHash(hash) {
   const { data } = bacaHash(hash);
   if (!data) throw new LinkError('Tautan ini tidak berisi data undangan.');
-  isiFormulir(normalizeInvitation(await decodeData(data)));
+  if (!gantiIsian(normalizeInvitation(await decodeData(data)))) return false;
   jadwalkanPembaruan();
+  return true;
 }
 
 async function muatDariTautan() {
@@ -148,7 +164,7 @@ async function muatDariTautan() {
   const posisiHash = teksTautan.indexOf('#');
   try {
     if (posisiHash < 0) throw new LinkError('Tautan ini tidak berisi data undangan.');
-    await muatDariHash(teksTautan.slice(posisiHash));
+    if (!(await muatDariHash(teksTautan.slice(posisiHash)))) return;
     input.value = '';
     notifikasi('Undangan dimuat. Silakan ubah isinya.');
   } catch (error) {
@@ -232,9 +248,9 @@ async function mulai() {
   isiDraf(muatDraf() ?? {});
   if (location.hash.includes('d=')) {
     try {
-      await muatDariHash(location.hash);
+      const dimuat = await muatDariHash(location.hash);
       history.replaceState(null, '', location.pathname + location.search);
-      notifikasi('Undangan dari tautan dimuat ke formulir.');
+      if (dimuat) notifikasi('Undangan dari tautan dimuat ke formulir.');
     } catch (error) {
       notifikasi(error instanceof LinkError ? error.message : 'Tautan tidak bisa dibaca.');
     }

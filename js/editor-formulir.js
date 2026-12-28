@@ -110,6 +110,15 @@ function isiField(field, nilai) {
   if (field instanceof HTMLSelectElement && field.selectedIndex < 0) field.selectedIndex = 0;
 }
 
+/** Whether the visitor typed anything. Choices such as the template and the song do not count. */
+export function adaIsian() {
+  return [...form.elements].some((element) => {
+    const field = /** @type {HTMLInputElement} */ (element);
+    if (!(field.name || field.dataset.f) || ['radio', 'checkbox', 'color', 'select-one'].includes(field.type)) return false;
+    return Boolean(field.value.trim()) && field.value !== field.defaultValue;
+  });
+}
+
 /** @param {Record<string, any>} data raw or normalized invitation */
 export function isiFormulir(data) {
   for (const element of form.elements) {

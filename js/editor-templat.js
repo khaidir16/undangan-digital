@@ -1,5 +1,6 @@
 import { el, notifikasi, terapkanTemplat } from './lib/dom.js';
 import { kabariPerubahan } from './editor-formulir.js';
+import { tanpaGerak } from './pembuka.js';
 import { namaPendek } from './lib/format.js';
 import {
   FONT, ID_FONT, JENIS_FONT, KATEGORI, TEMPLAT, cariTemplat, denganFont, fontTemplat, saranDesain, urlFont,
@@ -191,7 +192,7 @@ function beriSaranDesain() {
   /** @type {HTMLSelectElement} */ ($('font-judul')).value = font.judul;
   /** @type {HTMLSelectElement} */ ($('font-badan')).value = font.badan;
   aturTampilanGaleri();
-  kartu.closest('label')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  kartu.closest('label')?.scrollIntoView({ block: 'nearest', behavior: tanpaGerak() ? 'auto' : 'smooth' });
   kabariPerubahan();
   notifikasi(`Saran: ${cariTemplat(tema).nama} dengan font ${font.nama}, ${font.judul}, dan ${font.badan}. Tekan lagi untuk saran lain.`);
 }
