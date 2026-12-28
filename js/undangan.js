@@ -16,7 +16,7 @@ import {
   rsvpWhatsAppUrl,
 } from './lib/format.js';
 import { el, salinDanBeriTahu, terapkanTemplat } from './lib/dom.js';
-import { mainkanPembuka, tanpaGerak } from './pembuka.js';
+import { JEDA_GERBANG_MS, mainkanPembuka, tanpaGerak } from './pembuka.js';
 import { kreditLagu, sumberMusik } from './lib/lagu.js';
 import { cariTemplat, denganFont, fontTemplat, urlFont } from './lib/templat.js';
 
@@ -345,12 +345,12 @@ function pasangAnimasiMuncul() {
   }
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('muncul');
-        observer.unobserve(entry.target);
-      }
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      const tunda = document.body.classList.contains('membuka') ? JEDA_GERBANG_MS : 0;
+      window.setTimeout(() => entry.target.classList.add('muncul'), tunda);
     }
-  }, { threshold: 0.15 });
+  }, { rootMargin: '0px 0px -12% 0px' });
   bagian.forEach((b) => observer.observe(b));
 }
 

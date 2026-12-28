@@ -3,6 +3,9 @@ import { buatPartikel, jenisPartikel } from './lib/partikel.js';
 
 const JUMLAH_PARTIKEL = 26;
 
+/** Time until the gate has opened far enough to show the first section. */
+export const JEDA_GERBANG_MS = 700;
+
 export const tanpaGerak = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
@@ -60,6 +63,8 @@ function hujani(kategori) {
  */
 export function mainkanPembuka(sampul, kategori) {
   if (tanpaGerak()) return;
+  document.body.classList.add('membuka');
+  window.setTimeout(() => document.body.classList.remove('membuka'), JEDA_GERBANG_MS);
   buatGerbang(sampul);
   hujani(kategori);
 }
