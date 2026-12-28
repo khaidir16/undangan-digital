@@ -16,6 +16,8 @@ import {
   rsvpWhatsAppUrl,
 } from './lib/format.js';
 import { el, salinDanBeriTahu, terapkanTemplat } from './lib/dom.js';
+import { mainkanPembuka, tanpaGerak } from './pembuka.js';
+import { kreditLagu, sumberMusik } from './lib/lagu.js';
 import { cariTemplat, denganFont, fontTemplat, urlFont } from './lib/templat.js';
 
 /** @typedef {import('./lib/schema.js').Invitation} Invitation */
@@ -236,14 +238,16 @@ function renderRsvp(inv, tamu) {
  */
 function renderMusik(inv, preview) {
   const audio = /** @type {HTMLAudioElement} */ ($('musik'));
-  const aktif = Boolean(inv.musik) && !preview;
-  $('tombol-musik').hidden = !aktif;
-  if (!aktif) {
+  const sumber = preview ? '' : sumberMusik(inv);
+  const kredit = kreditLagu(inv.lagu);
+  $('kredit-lagu').textContent = kredit ? `Musik: ${kredit}` : '';
+  $('tombol-musik').hidden = !sumber;
+  if (!sumber) {
     audio.pause();
     audio.removeAttribute('src');
     return;
   }
-  if (audio.getAttribute('src') !== inv.musik) audio.src = inv.musik;
+  if (audio.getAttribute('src') !== sumber) audio.src = sumber;
 }
 
 /**
@@ -254,6 +258,7 @@ function renderMusik(inv, preview) {
 function render(inv, tamu, preview) {
   state.inv = inv;
   terapkanTampilan(inv);
+  document.body.classList.toggle('pratinjau', preview);
   document.title = `Undangan Pernikahan ${namaPasangan(inv)}`.trim();
   $('galat').hidden = true;
   $('sampul').hidden = false;
@@ -297,28 +302,44 @@ function setStatusMusik(berputar) {
   tombol.classList.toggle('berputar', berputar);
 }
 
+function pasangStatusMusik() {
+  const audio = /** @type {HTMLAudioElement} */ ($('musik'));
+  audio.addEventListener('play', () => setStatusMusik(true));
+  audio.addEventListener('pause', () => setStatusMusik(false));
+  let lanjutkan = false;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      lanjutkan = !audio.paused;
+      audio.pause();
+    } else if (lanjutkan) {
+      putarMusik();
+    }
+  });
+}
+
 async function putarMusik() {
   const audio = /** @type {HTMLAudioElement} */ ($('musik'));
   if (!audio.getAttribute('src')) return;
   try {
     await audio.play();
-    setStatusMusik(true);
   } catch {
     // Autoplay rules or a broken link can stop playback; the button stays available to retry.
-    setStatusMusik(false);
   }
 }
 
 function bukaUndangan() {
+  putarMusik();
+  const pertamaKali = !document.body.classList.contains('terbuka');
+  if (pertamaKali && state.inv) mainkanPembuka($('sampul'), cariTemplat(state.inv.tema).kategori);
   document.body.classList.remove('terkunci');
   document.body.classList.add('terbuka');
-  $('isi').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  putarMusik();
+  $('isi').scrollIntoView({ behavior: 'instant' });
+  $('salam-buka').focus({ preventScroll: true });
 }
 
 function pasangAnimasiMuncul() {
   const bagian = document.querySelectorAll('.bagian');
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!('IntersectionObserver' in window) || tanpaGerak()) {
     bagian.forEach((b) => b.classList.add('muncul'));
     return;
   }
@@ -338,13 +359,10 @@ function pasangPeristiwa() {
 
   $('tombol-musik').addEventListener('click', () => {
     const audio = /** @type {HTMLAudioElement} */ ($('musik'));
-    if (audio.paused) {
-      putarMusik();
-    } else {
-      audio.pause();
-      setStatusMusik(false);
-    }
+    if (audio.paused) putarMusik();
+    else audio.pause();
   });
+  pasangStatusMusik();
 
   $('form-rsvp').addEventListener('submit', (event) => {
     event.preventDefault();

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Undangan Digital Gratis: buat undangan pernikahan online tanpa biaya</title>
   <meta name="description" content="Buat undangan pernikahan digital gratis, tanpa daftar akun dan tanpa iklan. Lengkap dengan nama tamu, peta, hitung mundur, RSVP WhatsApp, dan amplop digital.">
@@ -196,9 +196,19 @@
           <label for="foto">Tautan foto berdua</label>
           <input id="foto" name="foto" type="url" maxlength="500" placeholder="https://i.postimg.cc/.../foto.jpg" autocomplete="off">
           <p class="petunjuk">Unggah foto ke layanan gambar gratis seperti postimages.org, lalu tempel <em>tautan langsung</em> yang berakhiran .jpg atau .png. Tautan Google Drive biasa tidak bisa tampil.</p>
-          <label for="musik">Tautan musik (MP3)</label>
-          <input id="musik" name="musik" type="url" maxlength="500" placeholder="https://.../lagu.mp3" autocomplete="off">
-          <p class="petunjuk">Gunakan berkas MP3 yang boleh Anda pakai, misalnya musik bebas royalti. Musik mulai diputar saat tamu menekan "Buka Undangan".</p>
+          <label for="lagu">Lagu saat undangan dibuka</label>
+          <div class="baris-input">
+            <select id="lagu" name="lagu"></select>
+            <button id="dengar-lagu" class="tombol tombol-kedua" type="button">Dengarkan</button>
+          </div>
+          <audio id="contoh-lagu" preload="none"></audio>
+          <p id="status-lagu" class="petunjuk peringatan" role="status"></p>
+          <p class="petunjuk">Lagu mulai diputar saat tamu menekan "Buka Undangan". <span id="kredit-lagu"></span></p>
+          <div id="isian-musik" hidden>
+            <label for="musik">Tautan lagu sendiri (MP3)</label>
+            <input id="musik" name="musik" type="url" maxlength="500" placeholder="https://.../lagu.mp3" autocomplete="off" aria-describedby="info-musik">
+            <p id="info-musik" class="petunjuk"></p>
+          </div>
         </fieldset>
 
         <fieldset class="kartu">

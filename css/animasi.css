@@ -1,0 +1,160 @@
+/* Opening animation of the guest page. The gallery and the editor do not load this file. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Cover entrance */
+  .sampul-isi > * {
+    animation: naik 900ms var(--ease) both;
+  }
+
+  .sampul-isi > :nth-child(2) { animation-delay: 150ms; }
+  .sampul-isi > :nth-child(3) { animation: melebar 1100ms var(--ease) 300ms both; }
+  .sampul-isi > :nth-child(4) { animation-delay: 450ms; }
+  .sampul-isi > :nth-child(5) { animation-delay: 700ms; }
+  .sampul-isi > :nth-child(6) { animation-delay: 850ms; }
+
+  .sampul-isi > .tombol {
+    animation: naik 900ms var(--ease) 1000ms both, denyut 1600ms ease-in-out 2200ms 3;
+  }
+
+  /* Gate */
+  .gerbang {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    overflow: hidden;
+    perspective: 1800px;
+    pointer-events: none;
+  }
+
+  .gerbang .sampul,
+  .gerbang .sampul * {
+    animation: none;
+  }
+
+  .daun-gerbang {
+    position: absolute;
+    inset: 0;
+    animation: buka-kiri 1500ms cubic-bezier(0.6, 0, 0.2, 1) 120ms both;
+  }
+
+  .daun-gerbang .sampul {
+    height: 100%;
+  }
+
+  .daun-kiri {
+    clip-path: inset(0 50% 0 0);
+    transform-origin: left center;
+  }
+
+  .daun-kanan {
+    clip-path: inset(0 0 0 50%);
+    transform-origin: right center;
+    animation-name: buka-kanan;
+  }
+
+  .cahaya {
+    position: absolute;
+    inset: 0 calc(50% - 1px);
+    background: var(--sampul-teks);
+    box-shadow: 0 0 2.5rem 0.5rem var(--sampul-teks);
+    animation: cahaya 900ms ease-out both;
+  }
+
+  /* Falling petals, leaves, or glitter */
+  .hujan {
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hujan span {
+    position: absolute;
+    top: -2.5rem;
+    left: var(--kiri);
+    width: var(--ukuran);
+    height: var(--ukuran);
+    background: var(--aksen);
+    opacity: 0;
+    animation: jatuh var(--durasi-jatuh) linear var(--tunda) both;
+  }
+
+  .hujan-kelopak span {
+    border-radius: 80% 0 70% 20%;
+  }
+
+  .hujan-daun span {
+    height: calc(var(--ukuran) * 0.5);
+    border-radius: 100% 0;
+  }
+
+  .hujan-kilau span {
+    width: calc(var(--ukuran) * 0.7);
+    height: calc(var(--ukuran) * 0.7);
+    clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  }
+
+  /* Content entrance */
+  body:not(.pratinjau) .bagian.muncul > * {
+    animation: naik 900ms var(--ease) both;
+  }
+
+  body:not(.pratinjau) .bagian.muncul > :nth-child(2) { animation-delay: 120ms; }
+  body:not(.pratinjau) .bagian.muncul > :nth-child(3) { animation-delay: 240ms; }
+  body:not(.pratinjau) .bagian.muncul > :nth-child(n + 4) { animation-delay: 360ms; }
+
+  body:not(.pratinjau) .bagian.muncul > .ornamen {
+    animation-name: melebar;
+  }
+
+  body:not(.pratinjau) .muncul .mempelai {
+    animation: dari-kiri 1100ms var(--ease) 150ms both;
+  }
+
+  body:not(.pratinjau) .muncul .mempelai:last-child {
+    animation-name: dari-kanan;
+    animation-delay: 350ms;
+  }
+}
+
+@keyframes naik {
+  from { opacity: 0; transform: translateY(1.5rem); }
+}
+
+@keyframes melebar {
+  from { opacity: 0; transform: scaleX(0.2); }
+}
+
+@keyframes denyut {
+  50% { box-shadow: 0 0 0 0.7rem transparent, 0 0 1.5rem var(--sampul-teks); transform: scale(1.04); }
+}
+
+@keyframes buka-kiri {
+  80% { opacity: 1; }
+  to { transform: rotateY(-105deg); opacity: 0; }
+}
+
+@keyframes buka-kanan {
+  80% { opacity: 1; }
+  to { transform: rotateY(105deg); opacity: 0; }
+}
+
+@keyframes cahaya {
+  0% { opacity: 0; transform: scaleY(0); }
+  40% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+
+@keyframes jatuh {
+  0% { opacity: 0; }
+  10%, 80% { opacity: 0.75; }
+  100% { opacity: 0; transform: translate3d(var(--geser), 108vh, 0) rotate(var(--putaran)); }
+}
+
+@keyframes dari-kiri {
+  from { opacity: 0; transform: translateX(-3rem); }
+}
+
+@keyframes dari-kanan {
+  from { opacity: 0; transform: translateX(3rem); }
+}

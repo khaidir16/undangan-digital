@@ -5,6 +5,8 @@ import { el, notifikasi, salinDanBeriTahu, terapkanTemplat } from './lib/dom.js'
 import {
   FONT, ID_FONT, JENIS_FONT, KATEGORI, TEMPLAT, cariTemplat, denganFont, fontTemplat, saranDesain, urlFont,
 } from './lib/templat.js';
+import { pilihanLagu } from './lib/lagu.js';
+import { pasangLagu, perbaruiInfoLagu, renderPilihanLagu } from './editor-lagu.js';
 
 const KUNCI_DRAF = 'undangan-digital:draf:v1';
 const JEDA_PEMBARUAN_MS = 250;
@@ -319,6 +321,7 @@ function isiFormulir(data) {
   if (!form.querySelector('input[name="tema"]:checked')) {
     /** @type {HTMLInputElement} */ (form.querySelector('input[name="tema"]')).checked = true;
   }
+  /** @type {HTMLSelectElement} */ ($('lagu')).value = pilihanLagu(data?.lagu, data?.musik);
   if (data?.wa) /** @type {HTMLInputElement} */ ($('wa')).value = data.wa.replace(/^62/, '0');
   for (const jenis of /** @type {const} */ (['acara', 'amplop'])) {
     GRUP[jenis].wadah.replaceChildren();
@@ -375,6 +378,7 @@ async function perbarui() {
   perbaruiGaleri(inv);
   perbaruiPratinjau();
   perbaruiInfoWa(inv);
+  perbaruiInfoLagu();
   perbaruiBagikan();
   perbaruiDaftarTamu();
 }
@@ -605,7 +609,9 @@ function pasangPeristiwa() {
 async function mulai() {
   renderGaleri();
   renderPilihanFont();
+  renderPilihanLagu();
   renderFormSaran();
+  pasangLagu();
   pasangPeristiwa();
   const draf = muatDraf();
   inputTemplate.value = typeof draf?.template === 'string' && draf.template ? draf.template : PESAN_TAMU_BAWAAN;

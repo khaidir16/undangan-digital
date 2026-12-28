@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src https:; frame-src https://maps.google.com https://www.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; frame-src https://maps.google.com https://www.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Undangan Pernikahan</title>
   <meta name="description" content="Anda menerima undangan pernikahan. Buka tautan untuk melihat waktu, tempat, dan konfirmasi kehadiran.">
@@ -16,6 +16,7 @@
   <link id="font-templat" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Josefin+Sans:wght@300;400;600&display=swap">
   <link rel="stylesheet" href="css/templat.css">
   <link rel="stylesheet" href="css/undangan.css">
+  <link rel="stylesheet" href="css/animasi.css">
 </head>
 <body data-ornamen="klasik" data-sudut="none" data-pola="polos" data-sampul="tengah">
   <section id="galat" class="galat" hidden>
@@ -50,7 +51,7 @@
 
   <main id="isi" class="isi" hidden>
     <section class="bagian" aria-labelledby="salam-buka">
-      <h2 id="salam-buka" class="salam"></h2>
+      <h2 id="salam-buka" class="salam" tabindex="-1"></h2>
       <p id="kalimat-pembuka"></p>
       <figure id="bingkai-foto" class="bingkai-foto" hidden>
         <img id="foto" alt="Foto kedua mempelai" decoding="async" referrerpolicy="no-referrer">
@@ -119,10 +120,11 @@
 
     <footer class="kaki">
       <p>Dibuat gratis dengan <a href="./">Undangan Digital Gratis</a></p>
+      <p id="kredit-lagu" class="kredit-lagu"></p>
     </footer>
   </main>
 
-  <audio id="musik" loop preload="none"></audio>
+  <audio id="musik" loop preload="auto"></audio>
   <button id="tombol-musik" class="tombol-musik" type="button" aria-label="Putar atau jeda musik" aria-pressed="false" hidden>♪</button>
   <p id="notifikasi" class="notifikasi" role="status" aria-live="polite"></p>
 

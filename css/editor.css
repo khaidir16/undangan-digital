@@ -351,7 +351,8 @@ fieldset > .tombol {
   gap: 0.5rem;
 }
 
-.baris-input input {
+.baris-input input,
+.baris-input select {
   flex: 1;
   min-width: 0;
 }
