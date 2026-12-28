@@ -12,9 +12,9 @@ test('setiap lagu bawaan punya berkas audio', () => {
   }
 });
 
-test('undangan tanpa pilihan lagu memakai lagu bawaan pertama', () => {
-  assert.equal(normalizeInvitation({}).lagu, LAGU[0].id);
-  assert.equal(normalizeInvitation({ lagu: '../rahasia' }).lagu, LAGU[0].id);
+test('tautan lama tanpa pilihan lagu tetap senyap', () => {
+  assert.equal(sumberMusik(normalizeInvitation({})), '');
+  assert.equal(sumberMusik(normalizeInvitation({ lagu: '../rahasia' })), '');
 });
 
 test('tautan lama yang hanya berisi URL musik tetap memutar lagu miliknya', () => {

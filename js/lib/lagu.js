@@ -19,18 +19,21 @@ export const LAGU = Object.freeze([
 
 export const LAGU_SENDIRI = 'sendiri';
 export const TANPA_LAGU = 'tanpa';
+/** Preselected song for a new form. */
+export const LAGU_BAWAAN = LAGU[0].id;
 
 const PILIHAN = [...LAGU.map((l) => l.id), LAGU_SENDIRI, TANPA_LAGU];
 
 /**
- * Links made before the built-in songs existed carry only a music URL, so that URL wins over the default.
+ * Links made before the built-in songs existed carry only a music URL or nothing. They keep playing
+ * that URL or stay silent, because their owners never chose a built-in song.
  * @param {unknown} lagu
  * @param {unknown} musik
  * @returns {string} a valid song choice
  */
 export function pilihanLagu(lagu, musik) {
   if (typeof lagu === 'string' && PILIHAN.includes(lagu)) return lagu;
-  return musik ? LAGU_SENDIRI : LAGU[0].id;
+  return musik ? LAGU_SENDIRI : TANPA_LAGU;
 }
 
 /**

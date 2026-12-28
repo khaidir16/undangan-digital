@@ -1,4 +1,4 @@
-import { pilihanLagu } from './lib/lagu.js';
+import { LAGU_BAWAAN, pilihanLagu } from './lib/lagu.js';
 import { BATAS, daftarFoto, namaInstagram, safeUrl } from './lib/schema.js';
 import { el } from './lib/dom.js';
 
@@ -124,7 +124,8 @@ export function isiFormulir(data) {
   if (!form.querySelector('input[name="tema"]:checked')) {
     /** @type {HTMLInputElement} */ (form.querySelector('input[name="tema"]')).checked = true;
   }
-  /** @type {HTMLSelectElement} */ ($('lagu')).value = pilihanLagu(data?.lagu, data?.musik);
+  const formulirBaru = Object.keys(data ?? {}).length === 0;
+  /** @type {HTMLSelectElement} */ ($('lagu')).value = formulirBaru ? LAGU_BAWAAN : pilihanLagu(data.lagu, data.musik);
   if (typeof data?.wa === 'string') /** @type {HTMLInputElement} */ ($('wa')).value = data.wa.replace(/^62/, '0');
   for (const jenis of JENIS_GRUP) {
     GRUP[jenis].wadah.replaceChildren();

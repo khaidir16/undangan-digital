@@ -1,3 +1,5 @@
+import { LAGU_BAWAAN } from './lib/lagu.js';
+
 const HARI_MENUJU_ACARA = 60;
 
 // Absolute, because gallery photos must be https links that work on any device.
@@ -20,6 +22,7 @@ export function undanganContoh() {
     tema: 'klasik',
     agama: 'islam',
     bahasa: 'id',
+    lagu: LAGU_BAWAAN,
     urutan: 'pria-wanita',
     pria: { nama: 'Andi Pratama, S.Kom.', panggilan: 'Andi', ortu: 'Bapak Hendra & Ibu Ratna' },
     wanita: { nama: 'Sari Lestari, S.Pd.', panggilan: 'Sari', ortu: 'Bapak Sutrisno & Ibu Wulandari' },
