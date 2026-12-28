@@ -1,6 +1,6 @@
 import { encodeData, decodeData, LinkError } from './lib/codec.js';
 import { normalizeInvitation, publishErrors, BATAS } from './lib/schema.js';
-import { PESAN_TAMU_BAWAAN, bacaHash, isiPesanTamu, namaPasangan, namaPendek, tautanTamu } from './lib/format.js';
+import { JENIS_SARAN, PESAN_TAMU_BAWAAN, bacaHash, isiPesanTamu, namaPasangan, namaPendek, saranWhatsAppUrl, tautanTamu } from './lib/format.js';
 import { el, notifikasi, salinDanBeriTahu, terapkanTemplat } from './lib/dom.js';
 import {
   FONT, ID_FONT, JENIS_FONT, KATEGORI, TEMPLAT, cariTemplat, denganFont, fontTemplat, saranDesain, urlFont,
@@ -12,6 +12,8 @@ const MAKS_TAMU = 500;
 const JUMLAH_AWAL_GALERI = 12;
 const SEMUA_KATEGORI = 'Semua';
 const TEMPLAT_HERO = ['sage-botani', 'navy-emas', 'jawa-sogan'];
+// Developer's WhatsApp for visitor feedback; the same number is public on khaidir16.github.io.
+const NOMOR_SARAN = '6285750281871';
 const LABEL_JENIS_FONT = { skrip: 'Skrip', serif: 'Serif', sans: 'Sans-serif', dekoratif: 'Dekoratif' };
 // index.html loads the template fonts in full; the font picker previews the rest as a letters-only subset.
 const FONT_TEMPLAT = new Set(TEMPLAT.flatMap(fontTemplat));
@@ -527,6 +529,29 @@ function aturPratinjauHp(/** @type {boolean} */ buka) {
   else $('buka-pratinjau').focus();
 }
 
+/* ---------- Visitor feedback ---------- */
+
+function renderFormSaran() {
+  $('jenis-saran').replaceChildren(...Object.entries(JENIS_SARAN).map(([nilai, teks]) => el('option', { attrs: { value: nilai }, text: teks })));
+}
+
+function kirimSaran(/** @type {SubmitEvent} */ e) {
+  e.preventDefault();
+  const isi = /** @type {HTMLTextAreaElement} */ ($('isi-saran'));
+  if (!isi.value.trim()) {
+    notifikasi('Tulis masukan Anda dulu.');
+    isi.focus();
+    return;
+  }
+  const url = saranWhatsAppUrl(NOMOR_SARAN, {
+    jenis: /** @type {HTMLSelectElement} */ ($('jenis-saran')).value,
+    nama: /** @type {HTMLInputElement} */ ($('nama-saran')).value,
+    isi: isi.value,
+  });
+  window.open(url, '_blank', 'noopener,noreferrer');
+  notifikasi('WhatsApp terbuka. Tekan kirim di sana. Terima kasih atas masukannya!');
+}
+
 /* ---------- Wiring ---------- */
 
 function pasangPeristiwa() {
@@ -550,6 +575,7 @@ function pasangPeristiwa() {
   });
   $('panel-font').addEventListener('toggle', muatPratinjauFont);
   $('saran-desain').addEventListener('click', beriSaranDesain);
+  $('form-saran').addEventListener('submit', kirimSaran);
   $('isi-contoh').addEventListener('click', isiContoh);
   $('kosongkan').addEventListener('click', kosongkan);
   $('tombol-muat').addEventListener('click', muatDariTautan);
@@ -579,6 +605,7 @@ function pasangPeristiwa() {
 async function mulai() {
   renderGaleri();
   renderPilihanFont();
+  renderFormSaran();
   pasangPeristiwa();
   const draf = muatDraf();
   inputTemplate.value = typeof draf?.template === 'string' && draf.template ? draf.template : PESAN_TAMU_BAWAAN;

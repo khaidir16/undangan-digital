@@ -436,6 +436,41 @@ html {
   color: var(--teks-lembut);
 }
 
+/* ---------- Feedback ---------- */
+
+.saran {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0 var(--tepi) clamp(2.5rem, 5vw, 4rem);
+  scroll-margin-top: 4rem;
+}
+
+.form-saran {
+  display: grid;
+  gap: 0.75rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--garis);
+  border-radius: var(--radius);
+  background: var(--kartu);
+  box-shadow: var(--bayangan);
+}
+
+.form-saran h2 {
+  margin: 0;
+  font-family: var(--font-tampilan);
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem);
+  font-weight: 600;
+}
+
+.form-saran .petunjuk {
+  margin: 0 0 0.25rem;
+  font-size: 0.93rem;
+}
+
+.form-saran .tombol {
+  justify-self: start;
+}
+
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
