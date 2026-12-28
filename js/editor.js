@@ -2,7 +2,9 @@ import { encodeData, decodeData, LinkError } from './lib/codec.js';
 import { normalizeInvitation, publishErrors, BATAS } from './lib/schema.js';
 import { PESAN_TAMU_BAWAAN, bacaHash, isiPesanTamu, namaPasangan, namaPendek, tautanTamu } from './lib/format.js';
 import { el, notifikasi, salinDanBeriTahu, terapkanTemplat } from './lib/dom.js';
-import { FONT, ID_FONT, JENIS_FONT, KATEGORI, TEMPLAT, cariTemplat, denganFont, fontTemplat, urlFont } from './lib/templat.js';
+import {
+  FONT, ID_FONT, JENIS_FONT, KATEGORI, TEMPLAT, cariTemplat, denganFont, fontTemplat, saranDesain, urlFont,
+} from './lib/templat.js';
 
 const KUNCI_DRAF = 'undangan-digital:draf:v1';
 const JEDA_PEMBARUAN_MS = 250;
@@ -200,6 +202,20 @@ function perbaruiGaleri(inv) {
   const asal = cariTemplat(inv.tema);
   perbaruiPilihanFont(asal, denganFont(asal, inv.font), `${n1} & ${n2}`);
   aturTampilanGaleri();
+}
+
+function beriSaranDesain() {
+  const sekarang = /** @type {HTMLInputElement | null} */ (form.querySelector('input[name="tema"]:checked'))?.value;
+  const { tema, font } = saranDesain(Math.random, sekarang);
+  const kartu = /** @type {HTMLInputElement} */ (form.querySelector(`input[name="tema"][value="${tema}"]`));
+  kartu.checked = true;
+  /** @type {HTMLInputElement} */ (form.querySelector(`input[name="font.nama"][value="${font.nama}"]`)).checked = true;
+  /** @type {HTMLSelectElement} */ ($('font-judul')).value = font.judul;
+  /** @type {HTMLSelectElement} */ ($('font-badan')).value = font.badan;
+  aturTampilanGaleri();
+  kartu.closest('label')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  jadwalkanPembaruan();
+  notifikasi(`Saran: ${cariTemplat(tema).nama} dengan font ${font.nama}, ${font.judul}, dan ${font.badan}. Tekan lagi untuk saran lain.`);
 }
 
 /* ---------- Repeating groups (events and gift accounts) ---------- */
@@ -533,6 +549,7 @@ function pasangPeristiwa() {
     /** @type {HTMLElement | null} */ ($('kisi-templat').children[JUMLAH_AWAL_GALERI])?.querySelector('input')?.focus();
   });
   $('panel-font').addEventListener('toggle', muatPratinjauFont);
+  $('saran-desain').addEventListener('click', beriSaranDesain);
   $('isi-contoh').addEventListener('click', isiContoh);
   $('kosongkan').addEventListener('click', kosongkan);
   $('tombol-muat').addEventListener('click', muatDariTautan);

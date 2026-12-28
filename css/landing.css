@@ -183,6 +183,19 @@ html {
   color: var(--teks);
 }
 
+.baris-terpilih {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.baris-terpilih .petunjuk {
+  margin: 0;
+}
+
 .filter-kategori {
   display: flex;
   gap: 0.4rem;
