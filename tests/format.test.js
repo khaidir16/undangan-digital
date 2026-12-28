@@ -7,6 +7,8 @@ import {
   googleCalendarUrl,
   hitungMundur,
   rsvpWhatsAppUrl,
+  saranWhatsAppUrl,
+  JENIS_SARAN,
   isiPesanTamu,
   tautanTamu,
   bacaHash,
@@ -84,4 +86,21 @@ test('mapsLinkUrl memakai tautan peta bila ada, jika tidak mencari alamat', () =
   assert.equal(mapsLinkUrl({ peta: 'https://maps.app.goo.gl/abc', tempat: '', alamat: '' }), 'https://maps.app.goo.gl/abc');
   const url = new URL(mapsLinkUrl({ peta: '', tempat: 'Gedung A', alamat: 'Bandung' }));
   assert.equal(url.searchParams.get('query'), 'Gedung A, Bandung');
+});
+
+test('saranWhatsAppUrl menyusun pesan masukan dan melewati nama yang kosong', () => {
+  const url = new URL(saranWhatsAppUrl('6281234567890', { jenis: 'masalah', nama: '  ', isi: '  Tombol salin tidak jalan di iPhone.\nTolong dicek.  ' }));
+  assert.equal(url.origin + url.pathname, 'https://wa.me/6281234567890');
+  assert.equal(
+    url.searchParams.get('text'),
+    'Halo Khaidir, saya punya masukan untuk Undangan Digital Gratis.\n\nJenis: Laporkan masalah\n\nTombol salin tidak jalan di iPhone.\nTolong dicek.',
+  );
+});
+
+test('saranWhatsAppUrl mencantumkan nama dan memakai jenis "Lainnya" untuk nilai asing', () => {
+  const teks = new URL(saranWhatsAppUrl('62811', { jenis: 'x', nama: 'Rina', isi: 'Tambah template Bugis & Toraja?' })).searchParams.get('text');
+  assert.match(teks ?? '', /^Halo Khaidir, saya Rina, punya masukan/);
+  assert.match(teks ?? '', /Jenis: Lainnya/);
+  assert.match(teks ?? '', /Bugis & Toraja\?$/);
+  assert.ok(Object.keys(JENIS_SARAN).includes('fitur'));
 });

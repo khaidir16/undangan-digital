@@ -219,6 +219,26 @@ export function rsvpWhatsAppUrl(nomor, { tamu, kehadiran, jumlah, ucapan, pasang
   return `https://wa.me/${nomor}?${new URLSearchParams({ text: baris.join('\n') })}`;
 }
 
+export const JENIS_SARAN = Object.freeze({
+  fitur: 'Saran fitur',
+  masalah: 'Laporkan masalah',
+  desain: 'Usul template atau font',
+  lainnya: 'Lainnya',
+});
+
+/**
+ * WhatsApp link that sends visitor feedback about this site to its developer.
+ * @param {string} nomor WhatsApp number in 62 form
+ * @param {{ jenis: string, nama: string, isi: string }} saran
+ * @returns {string}
+ */
+export function saranWhatsAppUrl(nomor, { jenis, nama, isi }) {
+  const label = Object.hasOwn(JENIS_SARAN, jenis) ? JENIS_SARAN[/** @type {keyof typeof JENIS_SARAN} */ (jenis)] : JENIS_SARAN.lainnya;
+  const pengirim = nama.trim() ? `saya ${nama.trim()}, punya` : 'saya punya';
+  const teks = `Halo Khaidir, ${pengirim} masukan untuk Undangan Digital Gratis.\n\nJenis: ${label}\n\n${isi.trim()}`;
+  return `https://wa.me/${nomor}?${new URLSearchParams({ text: teks })}`;
+}
+
 /**
  * @param {string} template message with {tamu}, {tautan}, and {pasangan} placeholders
  * @param {{ tamu: string, tautan: string, pasangan: string }} nilai
