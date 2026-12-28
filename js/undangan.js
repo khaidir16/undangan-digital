@@ -38,6 +38,9 @@ const state = {
   renderToken: 0,
 };
 
+/** Photo URLs that failed, so the live preview does not flash them on every keystroke. @type {Set<string>} */
+const fotoGagal = new Set();
+
 /**
  * @param {Invitation} inv
  * @returns {Array<{ data: Mempelai, peran: 'pria' | 'wanita' }>}
@@ -83,12 +86,13 @@ function renderSampul(inv, tamu, t) {
   /** @type {HTMLElement} */ ($('monogram').firstElementChild).textContent =
     [inisial(a.data), inisial(b.data)].filter(Boolean).join('&');
 
-  const pakaiFoto = document.body.dataset.sampul === 'foto';
+  const pakaiFoto = document.body.dataset.sampul === 'foto' && !fotoGagal.has(inv.foto);
   const sampulFoto = /** @type {HTMLImageElement} */ ($('sampul-foto'));
   sampulFoto.hidden = !pakaiFoto;
   $('sampul').classList.toggle('ada-foto', pakaiFoto);
   if (pakaiFoto && sampulFoto.src !== inv.foto) {
     sampulFoto.onerror = () => {
+      fotoGagal.add(inv.foto);
       sampulFoto.hidden = true;
       $('sampul').classList.remove('ada-foto');
     };
@@ -130,9 +134,13 @@ function renderSalam(inv) {
   $('penutup-nama').textContent = namaPasangan(inv);
 
   const foto = /** @type {HTMLImageElement} */ ($('foto'));
-  $('bingkai-foto').hidden = !inv.foto;
-  if (inv.foto && foto.src !== inv.foto) {
-    foto.onerror = () => { $('bingkai-foto').hidden = true; };
+  const pakaiFoto = Boolean(inv.foto) && !fotoGagal.has(inv.foto);
+  $('bingkai-foto').hidden = !pakaiFoto;
+  if (pakaiFoto && foto.src !== inv.foto) {
+    foto.onerror = () => {
+      fotoGagal.add(inv.foto);
+      $('bingkai-foto').hidden = true;
+    };
     foto.src = inv.foto;
   }
 }
@@ -146,7 +154,10 @@ function renderSalam(inv) {
 function fotoMempelai(data, nama, t) {
   const img = el('img', { attrs: { alt: `${t.foto} ${nama}`, decoding: 'async', referrerpolicy: 'no-referrer' } });
   const bingkai = el('div', { className: 'foto-mempelai' }, [img]);
-  img.addEventListener('error', () => bingkai.remove());
+  img.addEventListener('error', () => {
+    fotoGagal.add(data.foto);
+    bingkai.remove();
+  });
   img.setAttribute('src', data.foto);
   return bingkai;
 }
@@ -160,7 +171,7 @@ function renderMempelai(inv, t) {
     const nama = data.nama || t[peran];
     const instagram = { href: `https://www.instagram.com/${data.ig}/`, target: '_blank', rel: 'noopener noreferrer' };
     return el('article', { className: 'mempelai' }, [
-      ...(data.foto ? [fotoMempelai(data, nama, t)] : []),
+      ...(data.foto && !fotoGagal.has(data.foto) ? [fotoMempelai(data, nama, t)] : []),
       el('p', { className: 'nama-skrip', text: namaPendek(data, t[peran]) }),
       el('h3', { className: 'nama-lengkap', text: nama }),
       ...(data.ortu ? [el('p', { className: 'label-kecil', text: peran === 'pria' ? t.putra : t.putri }), el('p', { className: 'ortu', text: data.ortu })] : []),
@@ -300,7 +311,10 @@ function render(inv, tamu, preview) {
   $('galat').hidden = true;
   $('sampul').hidden = false;
   $('isi').hidden = false;
-  document.body.classList.toggle('terkunci', !preview && !document.body.classList.contains('terbuka'));
+  const terkunci = !preview && !document.body.classList.contains('terbuka');
+  document.body.classList.toggle('terkunci', terkunci);
+  // Behind the closed cover, the keyboard and screen readers must not reach the content.
+  $('isi').inert = terkunci;
 
   renderSampul(inv, tamu, t);
   renderSalam(inv);
@@ -377,6 +391,7 @@ function bukaUndangan() {
   if (pertamaKali && state.inv) mainkanPembuka($('sampul'), cariTemplat(state.inv.tema).kategori);
   document.body.classList.remove('terkunci');
   document.body.classList.add('terbuka');
+  $('isi').inert = false;
   $('isi').scrollIntoView({ behavior: 'instant' });
   $('salam-buka').focus({ preventScroll: true });
 }
