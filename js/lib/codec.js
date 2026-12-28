@@ -10,6 +10,7 @@ export const MAX_DECODED_BYTES = 64 * 1024;
 const PESAN_TIDAK_VALID = 'Tautan undangan tidak valid.';
 const PESAN_RUSAK = 'Tautan undangan rusak atau terpotong. Minta tautan baru kepada pengirim.';
 const PESAN_TERLALU_BESAR = 'Data undangan terlalu besar.';
+const PESAN_TERLALU_PANJANG = 'Isi undangan terlalu panjang untuk satu tautan. Kurangi teks, foto, atau tautannya.';
 
 export class LinkError extends Error {
   /** @param {string} message */
@@ -99,14 +100,18 @@ function pipeBytes(bytes, transformer, maxBytes) {
 }
 
 /**
+ * Applies the limits of decodeData, so a link that cannot be opened is never handed out.
  * @param {unknown} data JSON-serializable value
  * @returns {Promise<string>}
  */
 export async function encodeData(data) {
   const bytes = new TextEncoder().encode(JSON.stringify(data));
-  if (!hasCompression()) return PLAIN_PREFIX + bytesToBase64Url(bytes);
-  const compressed = await pipeBytes(bytes, new CompressionStream('deflate-raw'), Infinity);
-  return DEFLATE_PREFIX + bytesToBase64Url(compressed);
+  if (bytes.length > MAX_DECODED_BYTES) throw new LinkError(PESAN_TERLALU_PANJANG);
+  const encoded = hasCompression()
+    ? DEFLATE_PREFIX + bytesToBase64Url(await pipeBytes(bytes, new CompressionStream('deflate-raw'), Infinity))
+    : PLAIN_PREFIX + bytesToBase64Url(bytes);
+  if (encoded.length > MAX_ENCODED_LENGTH) throw new LinkError(PESAN_TERLALU_PANJANG);
+  return encoded;
 }
 
 /**

@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { encodeData, decodeData, MAX_DECODED_BYTES } from '../js/lib/codec.js';
+import { randomBytes } from 'node:crypto';
+import { deflateRawSync } from 'node:zlib';
+import { encodeData, decodeData, MAX_DECODED_BYTES, MAX_ENCODED_LENGTH } from '../js/lib/codec.js';
 
 test('data kembali utuh setelah encode lalu decode, termasuk emoji dan huruf non-Latin', async () => {
   const data = { pria: { nama: 'Andi Pratama 💍' }, kutipan: 'Baris satu\nبسم الله', angka: [1, 2, 3] };
@@ -22,6 +24,11 @@ test('tautan rusak atau asing ditolak dengan pesan yang jelas', async () => {
 });
 
 test('data hasil dekompresi yang terlalu besar ditolak', async () => {
-  const encoded = await encodeData({ isi: 'a'.repeat(MAX_DECODED_BYTES + 10) });
-  await assert.rejects(decodeData(encoded), /terlalu besar/);
+  const mentah = JSON.stringify({ isi: 'a'.repeat(MAX_DECODED_BYTES + 10) });
+  await assert.rejects(decodeData(`z${deflateRawSync(mentah).toString('base64url')}`), /terlalu besar/);
+});
+
+test('tautan yang tidak akan bisa dibuka ditolak saat dibuat', async () => {
+  await assert.rejects(encodeData({ isi: 'a'.repeat(MAX_DECODED_BYTES + 10) }), /terlalu panjang/);
+  await assert.rejects(encodeData({ isi: randomBytes(MAX_ENCODED_LENGTH).toString('base64') }), /terlalu panjang/);
 });
