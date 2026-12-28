@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { LAGU, pilihanLagu, sumberMusik } from '../js/lib/lagu.js';
+import { LAGU, kreditLagu, pilihanLagu, sumberMusik } from '../js/lib/lagu.js';
 import { normalizeInvitation } from '../js/lib/schema.js';
 
 const URL_MP3 = 'https://contoh.id/lagu.mp3';
@@ -36,4 +36,10 @@ test('tanpa musik dan lagu sendiri tanpa URL tidak punya sumber audio', () => {
 
 test('pilihan yang sah tidak diubah oleh adanya URL musik', () => {
   assert.equal(pilihanLagu('tanpa', URL_MP3), 'tanpa');
+});
+
+test('kredit hanya muncul untuk lagu yang memilikinya', () => {
+  assert.match(kreditLagu('clair'), /Clair de Lune.*Laurens Goedhart.*CC BY 3\.0/);
+  assert.equal(kreditLagu('suling'), '');
+  assert.equal(kreditLagu('sendiri'), '');
 });
