@@ -155,7 +155,9 @@ a {
 
 fieldset.kartu {
   margin: 0;
+  min-width: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.35rem;
 }
 
@@ -391,19 +393,6 @@ details .tombol {
 
 .galat-terbit:empty {
   display: none;
-}
-
-.kepala-daftar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-}
-
-.kepala-daftar p {
-  margin: 0;
-  font-weight: 700;
 }
 
 .hasil-tamu {

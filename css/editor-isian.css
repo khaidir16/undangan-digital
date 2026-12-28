@@ -1,0 +1,134 @@
+/* Form fields and guest tools that were added after the first version of the editor. */
+
+.galat-isian {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--bahaya);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Checkboxes */
+.pilihan-centang,
+.hasil-tamu .identitas {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--aksen);
+}
+
+/* Dress colors */
+.daftar-warna {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.item-warna {
+  display: flex;
+  align-items: center;
+  padding-left: 0.4rem;
+  border: 1px solid var(--garis);
+  border-radius: 0.6rem;
+}
+
+.item-warna label {
+  margin: 0;
+}
+
+.item-warna input {
+  width: 2.75rem;
+  margin: 0;
+  padding: 0.2rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.qris-terpasang {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+  margin: 0.4rem 0;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--garis);
+  border-radius: 0.6rem;
+  overflow-wrap: anywhere;
+}
+
+/* Guest list */
+.alat-tamu {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.75rem 0;
+}
+
+.jumlah-tamu {
+  margin: 0;
+  font-weight: 700;
+}
+
+.hasil-tamu .identitas {
+  flex: 1 1 12rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.hasil-tamu .nama,
+.hasil-tamu .nomor {
+  display: block;
+}
+
+.hasil-tamu .nomor {
+  color: var(--teks-lembut);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.hasil-tamu .nomor.peringatan {
+  color: var(--bahaya);
+}
+
+.hasil-tamu .terkirim {
+  background: #f1f6ee;
+}
+
+.hasil-tamu .terkirim .nama {
+  color: var(--teks-lembut);
+}
+
+.catatan .baris-tombol {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 24rem) {
+  .tombol {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .bagikan .baris-input {
+    flex-wrap: wrap;
+  }
+
+  .bagikan .baris-input input {
+    flex: 1 1 100%;
+  }
+
+  .form-undangan .kisi-templat {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

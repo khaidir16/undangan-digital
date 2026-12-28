@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Parisienne&amp;family=Alex+Brush&amp;family=Pinyon+Script&amp;family=Allura&amp;family=Dancing+Script:wght@500;700&amp;family=Sacramento&amp;family=Italianno&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Playfair+Display:ital,wght@0,400;0,600;1,400&amp;family=Cinzel:wght@400;600&amp;family=Marcellus&amp;family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Lora:ital,wght@0,400;0,600;1,400&amp;family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Prata&amp;family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&amp;family=DM+Serif+Display:ital@0;1&amp;family=Josefin+Sans:wght@300;400;600&amp;family=Montserrat:wght@300;400;600&amp;family=Raleway:wght@300;400;600&amp;family=Quicksand:wght@300;400;600&amp;family=Lato:wght@300;400;700&amp;family=Poppins:wght@300;400;600&amp;family=Nunito+Sans:wght@300;400;600&amp;family=Jost:wght@300;400;600&amp;display=swap">
   <link rel="stylesheet" href="css/templat.css">
   <link rel="stylesheet" href="css/editor.css">
+  <link rel="stylesheet" href="css/editor-isian.css">
   <link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
@@ -105,7 +106,7 @@
           <button id="tampilkan-semua" class="tombol tombol-kedua" type="button" aria-controls="kisi-templat">Tampilkan semua 50 template</button>
           <details id="panel-font" class="panel-font">
             <summary>Ganti font <span id="jumlah-font" class="ringkasan-font"></span></summary>
-            <p class="petunjuk">Font pilihanmu menggantikan font bawaan template mana pun. Pilih “Bawaan template” untuk kembali.</p>
+            <p class="petunjuk">Font pilihan Anda menggantikan font bawaan template mana pun. Pilih “Bawaan template” untuk kembali.</p>
             <fieldset class="grup-font">
               <legend>Font nama mempelai</legend>
               <div id="kisi-font-nama" class="kisi-font"></div>
@@ -119,7 +120,7 @@
               <div>
                 <label for="font-badan">Font teks</label>
                 <select id="font-badan" name="font.badan"></select>
-                <p id="contoh-font-badan" class="contoh-font" aria-hidden="true">Dengan memohon rahmat dan ridho Tuhan, kami mengundang Bapak dan Ibu.</p>
+                <p id="contoh-font-badan" class="contoh-font" aria-hidden="true">Dengan memohon rahmat dan ridha Tuhan, kami mengundang Bapak dan Ibu.</p>
               </div>
             </div>
           </details>
@@ -143,6 +144,13 @@
                 <option value="wanita-pria">Wanita lalu pria</option>
               </select>
             </div>
+            <div>
+              <label for="bahasa">Bahasa undangan</label>
+              <select id="bahasa" name="bahasa">
+                <option value="id">Indonesia</option>
+                <option value="en">Inggris</option>
+              </select>
+            </div>
           </div>
         </fieldset>
 
@@ -160,6 +168,16 @@
           </div>
           <label for="pria-ortu">Putra dari</label>
           <input id="pria-ortu" name="pria.ortu" maxlength="160" placeholder="Bapak Hendra &amp; Ibu Ratna" autocomplete="off">
+          <div class="kisi-2">
+            <div>
+              <label for="pria-foto">Tautan foto (opsional)</label>
+              <input id="pria-foto" name="pria.foto" type="url" maxlength="500" placeholder="https://i.postimg.cc/.../pria.jpg" autocomplete="off">
+            </div>
+            <div>
+              <label for="pria-ig">Instagram (opsional)</label>
+              <input id="pria-ig" name="pria.ig" maxlength="100" placeholder="andi.pratama" autocomplete="off" autocapitalize="none" spellcheck="false">
+            </div>
+          </div>
         </fieldset>
 
         <fieldset class="kartu">
@@ -176,6 +194,16 @@
           </div>
           <label for="wanita-ortu">Putri dari</label>
           <input id="wanita-ortu" name="wanita.ortu" maxlength="160" placeholder="Bapak Sutrisno &amp; Ibu Wulandari" autocomplete="off">
+          <div class="kisi-2">
+            <div>
+              <label for="wanita-foto">Tautan foto (opsional)</label>
+              <input id="wanita-foto" name="wanita.foto" type="url" maxlength="500" placeholder="https://i.postimg.cc/.../wanita.jpg" autocomplete="off">
+            </div>
+            <div>
+              <label for="wanita-ig">Instagram (opsional)</label>
+              <input id="wanita-ig" name="wanita.ig" maxlength="100" placeholder="sari.lestari" autocomplete="off" autocapitalize="none" spellcheck="false">
+            </div>
+          </div>
         </fieldset>
 
         <fieldset class="kartu">
@@ -183,12 +211,25 @@
           <p class="petunjuk">Misalnya akad nikah, pemberkatan, dan resepsi. Maksimal 4 acara.</p>
           <div id="daftar-acara" class="daftar-item"></div>
           <button id="tambah-acara" class="tombol tombol-kedua" type="button">+ Tambah acara</button>
+          <label for="siaran">Tautan siaran langsung (opsional)</label>
+          <input id="siaran" name="siaran" type="url" maxlength="500" placeholder="https://youtube.com/live/..." autocomplete="off">
+          <label for="busana">Busana tamu (opsional)</label>
+          <input id="busana" name="busana" maxlength="200" placeholder="Batik atau kebaya bernuansa cokelat" autocomplete="off">
+          <p class="label">Warna busana</p>
+          <div id="daftar-warna" class="daftar-warna"></div>
+          <button id="tambah-warna" class="tombol tombol-kedua tombol-kecil" type="button">+ Tambah warna</button>
         </fieldset>
 
         <fieldset class="kartu">
-          <legend>5. Kutipan (opsional)</legend>
+          <legend>5. Kutipan dan kisah (opsional)</legend>
           <label for="kutipan">Ayat, doa, atau kata-kata untuk undangan</label>
           <textarea id="kutipan" name="kutipan" rows="4" maxlength="600"></textarea>
+          <p class="label">Kisah berdua</p>
+          <p class="petunjuk">Misalnya saat pertama bertemu dan lamaran. Maksimal 6 bagian.</p>
+          <div id="daftar-kisah" class="daftar-item"></div>
+          <button id="tambah-kisah" class="tombol tombol-kedua" type="button">+ Tambah kisah</button>
+          <label for="turut">Turut mengundang</label>
+          <textarea id="turut" name="turut" rows="3" maxlength="600" placeholder="Keluarga besar Bapak Hendra&#10;Keluarga besar Bapak Sutrisno"></textarea>
         </fieldset>
 
         <fieldset class="kartu">
@@ -196,6 +237,9 @@
           <label for="foto">Tautan foto berdua</label>
           <input id="foto" name="foto" type="url" maxlength="500" placeholder="https://i.postimg.cc/.../foto.jpg" autocomplete="off">
           <p class="petunjuk">Unggah foto ke layanan gambar gratis seperti postimages.org, lalu tempel <em>tautan langsung</em> yang berakhiran .jpg atau .png. Tautan Google Drive biasa tidak bisa tampil.</p>
+          <label for="galeri-foto">Galeri foto, satu tautan per baris (maksimal 10)</label>
+          <textarea id="galeri-foto" name="galeri" rows="4" placeholder="https://i.postimg.cc/.../1.jpg&#10;https://i.postimg.cc/.../2.jpg" spellcheck="false" aria-describedby="info-galeri"></textarea>
+          <p id="info-galeri" class="petunjuk" hidden></p>
           <label for="lagu">Lagu saat undangan dibuka</label>
           <div class="baris-input">
             <select id="lagu" name="lagu"></select>
@@ -216,6 +260,8 @@
           <label for="wa">Nomor WhatsApp penerima konfirmasi</label>
           <input id="wa" name="wa" type="tel" inputmode="tel" maxlength="20" placeholder="0812 3456 7890" autocomplete="off">
           <p id="info-wa" class="petunjuk">Tamu mengisi nama, kehadiran, dan ucapan, lalu pesannya terkirim ke nomor ini lewat WhatsApp.</p>
+          <label class="pilihan-centang"><input id="tiket" name="tiket" type="checkbox" value="ya"> Tampilkan kode QR check-in untuk setiap tamu bernama</label>
+          <p class="petunjuk">Petugas memindai kode ini di <a href="tamu.html" target="_blank" rel="noopener">halaman penerima tamu</a> untuk mencatat kehadiran.</p>
         </fieldset>
 
         <fieldset class="kartu">
@@ -223,6 +269,22 @@
           <p class="petunjuk">Rekening bank atau dompet digital. Maksimal 3.</p>
           <div id="daftar-amplop" class="daftar-item"></div>
           <button id="tambah-amplop" class="tombol tombol-kedua" type="button">+ Tambah rekening</button>
+          <p class="label">QRIS</p>
+          <p class="petunjuk">Pilih gambar QRIS dari galeri. Kodenya dibaca di perangkat ini, lalu digambar ulang di undangan.</p>
+          <input id="qris" name="qris" type="hidden">
+          <input id="berkas-qris" type="file" accept="image/*" hidden aria-label="Gambar QRIS">
+          <p id="qris-terpasang" class="qris-terpasang" hidden>
+            <span>Terpasang: <strong id="nama-qris"></strong></span>
+            <button id="hapus-qris" class="hapus-item" type="button">Hapus QRIS</button>
+          </p>
+          <button id="pilih-qris" class="tombol tombol-kedua" type="button">Pilih gambar QRIS</button>
+          <p id="galat-qris" class="petunjuk peringatan" role="status"></p>
+          <p class="label">Alamat kirim kado</p>
+          <div class="kisi-2">
+            <label>Nama penerima<input name="kado.nama" maxlength="80" placeholder="Sari Lestari" autocomplete="off"></label>
+            <label>Nomor telepon<input name="kado.hp" type="tel" maxlength="25" placeholder="0812 3456 7890" autocomplete="off"></label>
+          </div>
+          <label>Alamat lengkap<textarea name="kado.alamat" rows="2" maxlength="300" placeholder="Jl. Melati No. 10, Bandung 40115"></textarea></label>
         </fieldset>
       </form>
 
@@ -237,10 +299,17 @@
           <a id="buka-tautan" class="tombol tombol-kedua" href="undangan.html" target="_blank" rel="noopener">Buka</a>
         </div>
         <p id="panjang-tautan" class="petunjuk"></p>
+        <div class="baris-tombol">
+          <button id="bagi-tautan" class="tombol tombol-kedua tombol-kecil" type="button" hidden>Bagikan lewat aplikasi lain</button>
+          <button id="unduh-story" class="tombol tombol-kedua tombol-kecil" type="button">Unduh gambar story</button>
+          <button id="unduh-qr" class="tombol tombol-kedua tombol-kecil" type="button">Unduh kode QR</button>
+        </div>
+        <p class="petunjuk">Gambar story berukuran 1080 x 1920 untuk status WhatsApp dan Instagram. Kode QR untuk undangan cetak.</p>
 
-        <label for="daftar-nama-tamu">Daftar nama tamu, satu nama per baris</label>
-        <textarea id="daftar-nama-tamu" rows="5" placeholder="Bapak Budi Santoso &amp; Keluarga&#10;Ibu Rina&#10;Teman-teman Kantor"></textarea>
-        <p class="petunjuk">Setiap tamu mendapat tautan berisi namanya di sampul undangan.</p>
+        <label for="daftar-nama-tamu">Daftar tamu, satu nama per baris</label>
+        <textarea id="daftar-nama-tamu" rows="5" placeholder="Bapak Budi Santoso &amp; Keluarga&#10;Ibu Rina, 0812 3456 7890&#10;Teman-teman Kantor"></textarea>
+        <p class="petunjuk">Setiap tamu mendapat tautan berisi namanya. Tambahkan nomor WhatsApp setelah koma supaya tombol "Kirim WA" langsung membuka obrolannya. Kolom dari Excel atau Google Sheets juga bisa ditempel di sini.</p>
+        <button id="ambil-kontak" class="tombol tombol-kedua tombol-kecil" type="button" hidden>Ambil dari kontak</button>
 
         <details>
           <summary>Ubah template pesan WhatsApp</summary>
@@ -250,9 +319,14 @@
           <button id="reset-template" class="tombol tombol-kedua" type="button">Kembalikan template bawaan</button>
         </details>
 
-        <div id="kepala-daftar-tamu" class="kepala-daftar" hidden>
-          <p id="jumlah-tamu"></p>
-          <button id="salin-semua" class="tombol tombol-kedua" type="button">Salin semua tautan</button>
+        <div id="alat-tamu" class="alat-tamu" hidden>
+          <p id="jumlah-tamu" class="jumlah-tamu"></p>
+          <label class="pilihan-centang"><input id="saring-terkirim" type="checkbox"> Sembunyikan yang sudah dikirimi</label>
+          <div class="baris-tombol">
+            <button id="salin-semua" class="tombol tombol-kedua tombol-kecil" type="button">Salin semua tautan</button>
+            <button id="unduh-csv" class="tombol tombol-kedua tombol-kecil" type="button">Unduh CSV</button>
+            <button id="salin-penerima" class="tombol tombol-kedua tombol-kecil" type="button">Salin tautan untuk penerima tamu</button>
+          </div>
         </div>
         <ol id="hasil-tamu" class="hasil-tamu"></ol>
       </section>
@@ -262,8 +336,13 @@
         <ul>
           <li>Isi undangan, termasuk nomor rekening, bisa dilihat oleh siapa pun yang memegang tautannya.</li>
           <li>Kalau undangan diubah, tautan berubah. Bagikan ulang tautan yang baru, karena tautan lama tetap menampilkan isi lama.</li>
-          <li>Draf tersimpan otomatis di peramban ini. Simpan tautan undangan supaya bisa diubah dari perangkat lain.</li>
+          <li>Draf tersimpan otomatis di peramban ini. Unduh cadangan untuk memindahkan undangan dan daftar tamu ke perangkat lain.</li>
         </ul>
+        <div class="baris-tombol">
+          <button id="unduh-cadangan" class="tombol tombol-kedua tombol-kecil" type="button">Unduh cadangan</button>
+          <button id="pulihkan-cadangan" class="tombol tombol-kedua tombol-kecil" type="button">Pulihkan dari cadangan</button>
+        </div>
+        <input id="berkas-cadangan" type="file" accept="application/json,.json" hidden aria-label="Berkas cadangan">
       </section>
     </div>
 
@@ -370,6 +449,27 @@
         <label>Nomor<input data-f="nomor" maxlength="40" inputmode="numeric" placeholder="1234567890" autocomplete="off"></label>
         <label>Atas nama<input data-f="atasNama" maxlength="80" placeholder="Sari Lestari" autocomplete="off"></label>
       </div>
+    </div>
+  </template>
+
+  <template id="tpl-kisah">
+    <div class="item">
+      <div class="kepala-item">
+        <p class="judul-item"></p>
+        <button class="hapus-item" type="button">Hapus</button>
+      </div>
+      <div class="kisi-2">
+        <label>Judul<input data-f="judul" maxlength="60" placeholder="Pertama bertemu" autocomplete="off"></label>
+        <label>Waktu<input data-f="waktu" maxlength="40" placeholder="Agustus 2019" autocomplete="off"></label>
+      </div>
+      <label>Cerita<textarea data-f="cerita" rows="3" maxlength="400"></textarea></label>
+    </div>
+  </template>
+
+  <template id="tpl-warna">
+    <div class="item-warna">
+      <label><span class="judul-item visually-hidden"></span><input data-f="hex" type="color" value="#a07a2c"></label>
+      <button class="hapus-item" type="button">Hapus</button>
     </div>
   </template>
 
