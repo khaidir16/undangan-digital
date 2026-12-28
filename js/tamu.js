@@ -39,7 +39,7 @@ function bacaCatatan() {
 }
 
 /** @param {(lama: Kehadiran[]) => Kehadiran[]} perubahan */
-function ubahCatatan(perubahan) {
+function simpanCatatan(perubahan) {
   catatan = perubahan(bacaCatatan());
   try {
     localStorage.setItem(kunciSimpan(), JSON.stringify(catatan));
@@ -48,6 +48,11 @@ function ubahCatatan(perubahan) {
     simpananGagal = true;
     notifikasi('Catatan tidak bisa disimpan di peramban ini. Unduh CSV sebelum menutup halaman.');
   }
+}
+
+/** @param {(lama: Kehadiran[]) => Kehadiran[]} perubahan */
+function ubahCatatan(perubahan) {
+  simpanCatatan(perubahan);
   tampilkan();
 }
 
@@ -72,25 +77,48 @@ function barisTamu({ nama, hadir, luar }) {
   if (!hadir) {
     const tombol = el('button', { className: 'tombol tombol-kecil', text: 'Hadir', attrs: { type: 'button', 'aria-label': `Tandai ${nama} hadir` } });
     tombol.addEventListener('click', () => ubahCatatan((c) => tandaiHadir(c, nama, new Date().toISOString())));
-    return el('li', {}, [identitas, tombol]);
+    return el('li', { attrs: { tabindex: '-1', 'data-tamu': kunciTamu(nama) } }, [identitas, tombol]);
   }
   const jumlah = /** @type {HTMLInputElement} */ (el('input', {
     attrs: { type: 'number', min: '1', max: String(MAKS_JUMLAH), inputmode: 'numeric', 'aria-label': `Jumlah orang untuk ${nama}` },
   }));
   jumlah.value = String(hadir.jumlah);
-  jumlah.addEventListener('change', () => ubahCatatan((c) => ubahJumlah(c, nama, jumlah.value)));
+  // Rebuilding the list here would move the focus and swallow the click that ended the typing.
+  jumlah.addEventListener('change', () => {
+    simpanCatatan((c) => ubahJumlah(c, nama, jumlah.value));
+    jumlah.value = String(cariHadir(catatan, nama)?.jumlah ?? 1);
+    if (daftar) tampilkanAngka(gabungDaftar(daftar.tamu, catatan));
+  });
   const batal = el('button', { className: 'tombol tombol-kecil tombol-kedua', text: 'Batalkan', attrs: { type: 'button', 'aria-label': `Batalkan kehadiran ${nama}` } });
   batal.addEventListener('click', () => ubahCatatan((c) => batalkanHadir(c, nama)));
-  return el('li', { className: 'hadir' }, [identitas, el('label', { className: 'jumlah' }, [jumlah, 'orang']), batal]);
+  return el('li', { className: 'hadir', attrs: { tabindex: '-1', 'data-tamu': kunciTamu(nama) } }, [identitas, el('label', { className: 'jumlah' }, [jumlah, 'orang']), batal]);
+}
+
+/** @param {import('./lib/hadir.js').BarisTamu[]} semua */
+function tampilkanAngka(semua) {
+  const hadir = semua.filter((b) => b.hadir);
+  $('angka-hadir').textContent = String(hadir.length);
+  $('angka-belum').textContent = String(semua.length - hadir.length);
+  $('angka-orang').textContent = String(hadir.reduce((n, b) => n + (b.hadir?.jumlah ?? 0), 0));
+}
+
+/**
+ * The same guest keeps the focus, on a control that does not undo the last action. When a filter
+ * hides that guest, the row that took its place gets the focus without selecting any of its buttons.
+ * @param {HTMLElement} wadah
+ * @param {string} tamu
+ * @param {number} posisi
+ */
+function pulihkanFokus(wadah, tamu, posisi) {
+  const baris = /** @type {HTMLElement[]} */ ([...wadah.children]);
+  const sama = baris.find((b) => b.dataset.tamu === tamu);
+  /** @type {HTMLElement} */ (sama?.querySelector('input, button') ?? baris[Math.min(posisi, baris.length - 1)] ?? saring).focus();
 }
 
 function tampilkan() {
   if (!daftar) return;
   const semua = gabungDaftar(daftar.tamu, catatan);
-  const hadir = semua.filter((b) => b.hadir);
-  $('angka-hadir').textContent = String(hadir.length);
-  $('angka-belum').textContent = String(semua.length - hadir.length);
-  $('angka-orang').textContent = String(hadir.reduce((n, b) => n + (b.hadir?.jumlah ?? 0), 0));
+  tampilkanAngka(semua);
 
   const kata = kunciTamu(cari.value.trim());
   const tampil = semua.filter((b) => kunciTamu(b.nama).includes(kata)
@@ -99,10 +127,10 @@ function tampilkan() {
 
   const wadah = $('daftar');
   // Rebuilding the rows drops the focus, which keyboard users need to continue from the same guest.
-  const fokus = document.activeElement?.closest('#daftar li');
+  const fokus = /** @type {HTMLElement | null | undefined} */ (document.activeElement?.closest('#daftar li'));
   const posisi = fokus ? [...wadah.children].indexOf(fokus) : -1;
   wadah.replaceChildren(...tampil.map(barisTamu));
-  if (posisi >= 0) wadah.children[Math.min(posisi, tampil.length - 1)]?.querySelector('button')?.focus();
+  if (fokus) pulihkanFokus(wadah, fokus.dataset.tamu ?? '', posisi);
 }
 
 /** @param {'baik' | 'perlu-cek'} jenis @param {string} judul @param {string} rincian @param {string} [menunggu] guest name to confirm */
@@ -192,7 +220,10 @@ function pasangFoto() {
 function pasangDaftar() {
   cari.addEventListener('input', tampilkan);
   saring.addEventListener('change', tampilkan);
-  tombolTetap.addEventListener('click', () => terima(namaMenunggu));
+  tombolTetap.addEventListener('click', () => {
+    terima(namaMenunggu);
+    $('hasil-pindai').focus();
+  });
   $('tambah-luar').addEventListener('submit', (e) => {
     e.preventDefault();
     const input = /** @type {HTMLInputElement} */ ($('nama-luar'));
