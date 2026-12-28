@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src https:; frame-src https://maps.google.com https://www.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Undangan Pernikahan</title>
+  <meta name="description" content="Anda menerima undangan pernikahan. Buka tautan untuk melihat waktu, tempat, dan konfirmasi kehadiran.">
+  <meta property="og:title" content="Undangan Pernikahan">
+  <meta property="og:description" content="Buka untuk melihat waktu, tempat, dan konfirmasi kehadiran.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/ikon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Josefin+Sans:wght@300;400;600&display=swap">
+  <link rel="stylesheet" href="css/undangan.css">
+</head>
+<body data-tema="klasik">
+  <section id="galat" class="galat" hidden>
+    <div class="ornamen" aria-hidden="true"></div>
+    <h1>Undangan tidak dapat dibuka</h1>
+    <p id="pesan-galat"></p>
+    <a class="tombol" href="./">Buat undangan digital gratis</a>
+  </section>
+
+  <section id="sampul" class="sampul" aria-labelledby="sampul-nama" hidden>
+    <div class="sampul-isi">
+      <p class="label-kecil">Undangan Pernikahan</p>
+      <div class="ornamen" aria-hidden="true"></div>
+      <h1 id="sampul-nama" class="nama-skrip">
+        <span id="sampul-nama1"></span>
+        <span class="dan">&amp;</span>
+        <span id="sampul-nama2"></span>
+      </h1>
+      <p id="sampul-tanggal" class="sampul-tanggal"></p>
+      <div id="kepada" class="kepada" hidden>
+        <p class="label-kecil">Kepada Yth.</p>
+        <p class="label-kecil">Bapak/Ibu/Saudara/i</p>
+        <p id="nama-tamu" class="nama-tamu"></p>
+      </div>
+      <button id="tombol-buka" class="tombol" type="button">Buka Undangan</button>
+    </div>
+  </section>
+
+  <main id="isi" class="isi" hidden>
+    <section class="bagian" aria-labelledby="salam-buka">
+      <h2 id="salam-buka" class="salam"></h2>
+      <p id="kalimat-pembuka"></p>
+      <figure id="bingkai-foto" class="bingkai-foto" hidden>
+        <img id="foto" alt="Foto kedua mempelai" decoding="async" referrerpolicy="no-referrer">
+      </figure>
+    </section>
+
+    <section class="bagian" aria-label="Mempelai">
+      <div id="daftar-mempelai" class="daftar-mempelai"></div>
+    </section>
+
+    <section id="bagian-kutipan" class="bagian" aria-label="Kutipan" hidden>
+      <div class="ornamen" aria-hidden="true"></div>
+      <blockquote id="kutipan" class="kutipan"></blockquote>
+    </section>
+
+    <section id="bagian-hitung" class="bagian" aria-labelledby="judul-hitung" hidden>
+      <h2 id="judul-hitung">Menuju Hari Bahagia</h2>
+      <div id="hitung-mundur" class="hitung-mundur" role="timer">
+        <div><span id="hitung-hari">0</span><small>Hari</small></div>
+        <div><span id="hitung-jam">0</span><small>Jam</small></div>
+        <div><span id="hitung-menit">0</span><small>Menit</small></div>
+        <div><span id="hitung-detik">0</span><small>Detik</small></div>
+      </div>
+      <p id="sudah-lewat" hidden>Acara telah berlangsung. Terima kasih atas doa dan restunya.</p>
+    </section>
+
+    <section id="bagian-acara" class="bagian" aria-labelledby="judul-acara" hidden>
+      <h2 id="judul-acara">Waktu dan Tempat</h2>
+      <div id="daftar-acara" class="daftar-kartu"></div>
+    </section>
+
+    <section id="bagian-rsvp" class="bagian" aria-labelledby="judul-rsvp" hidden>
+      <h2 id="judul-rsvp">Konfirmasi Kehadiran</h2>
+      <p>Mohon kabari kami lewat WhatsApp apakah Anda dapat hadir.</p>
+      <form id="form-rsvp" class="form-rsvp kartu">
+        <label for="rsvp-nama">Nama</label>
+        <input id="rsvp-nama" name="nama" required maxlength="80" autocomplete="name">
+        <fieldset>
+          <legend>Kehadiran</legend>
+          <label class="pilihan"><input type="radio" name="kehadiran" value="hadir" checked> Hadir</label>
+          <label class="pilihan"><input type="radio" name="kehadiran" value="tidak"> Tidak dapat hadir</label>
+          <label class="pilihan"><input type="radio" name="kehadiran" value="ragu"> Masih ragu</label>
+        </fieldset>
+        <label for="rsvp-jumlah">Jumlah orang yang hadir</label>
+        <select id="rsvp-jumlah" name="jumlah">
+          <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option>
+        </select>
+        <label for="rsvp-ucapan">Ucapan dan doa (opsional)</label>
+        <textarea id="rsvp-ucapan" name="ucapan" rows="3" maxlength="500"></textarea>
+        <button class="tombol" type="submit">Kirim lewat WhatsApp</button>
+      </form>
+    </section>
+
+    <section id="bagian-amplop" class="bagian" aria-labelledby="judul-amplop" hidden>
+      <h2 id="judul-amplop">Amplop Digital</h2>
+      <p>Doa restu Anda adalah hadiah terindah bagi kami. Jika ingin memberikan tanda kasih, Anda dapat mengirimkannya melalui:</p>
+      <div id="daftar-amplop" class="daftar-kartu"></div>
+    </section>
+
+    <section class="bagian penutup" aria-labelledby="salam-tutup">
+      <p id="kalimat-penutup"></p>
+      <h2 id="salam-tutup" class="salam"></h2>
+      <div class="ornamen" aria-hidden="true"></div>
+      <p id="penutup-nama" class="nama-skrip"></p>
+    </section>
+
+    <footer class="kaki">
+      <p>Dibuat gratis dengan <a href="./">Undangan Digital Gratis</a></p>
+    </footer>
+  </main>
+
+  <audio id="musik" loop preload="none"></audio>
+  <button id="tombol-musik" class="tombol-musik" type="button" aria-label="Putar atau jeda musik" aria-pressed="false" hidden>♪</button>
+  <p id="notifikasi" class="notifikasi" role="status" aria-live="polite"></p>
+
+  <script type="module" src="js/undangan.js"></script>
+</body>
+</html>

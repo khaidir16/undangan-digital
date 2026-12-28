@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Undangan Digital Gratis: buat undangan pernikahan online tanpa biaya</title>
+  <meta name="description" content="Buat undangan pernikahan digital gratis, tanpa daftar akun dan tanpa iklan. Lengkap dengan nama tamu, peta, hitung mundur, RSVP WhatsApp, dan amplop digital.">
+  <meta property="og:title" content="Undangan Digital Gratis">
+  <meta property="og:description" content="Buat undangan pernikahan digital gratis, tanpa daftar akun dan tanpa iklan.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/ikon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+  <header class="kepala">
+    <a class="merek" href="./"><img src="assets/ikon.svg" alt="" width="32" height="32"> Undangan Digital Gratis</a>
+    <a class="tautan-kepala" href="https://github.com/khaidir16/undangan-digital" target="_blank" rel="noopener noreferrer">Kode sumber</a>
+  </header>
+
+  <main class="tata-letak">
+    <div class="panel-form">
+      <section class="pembuka" aria-labelledby="judul-utama">
+        <h1 id="judul-utama">Buat undangan pernikahan digital, gratis selamanya</h1>
+        <p>Tanpa daftar akun, tanpa biaya, tanpa iklan, dan tanpa watermark. Data undangan tersimpan di dalam tautan, bukan di server, jadi undangan Anda tidak akan hilang atau kedaluwarsa.</p>
+        <div class="baris-tombol">
+          <button id="isi-contoh" class="tombol tombol-kedua" type="button">Isi dengan contoh</button>
+          <button id="kosongkan" class="tombol tombol-kedua" type="button">Kosongkan formulir</button>
+        </div>
+        <details class="muat-tautan">
+          <summary>Ubah undangan yang sudah pernah dibuat</summary>
+          <p>Tempel tautan undangan Anda, lalu isi formulir akan dimuat ulang dari tautan itu.</p>
+          <div class="baris-input">
+            <label class="visually-hidden" for="input-muat">Tautan undangan</label>
+            <input id="input-muat" type="url" placeholder="https://.../undangan.html#d=...">
+            <button id="tombol-muat" class="tombol" type="button">Muat</button>
+          </div>
+        </details>
+      </section>
+
+      <form id="form-undangan" class="form-undangan" novalidate>
+        <fieldset class="kartu">
+          <legend>1. Tampilan</legend>
+          <p class="label">Tema</p>
+          <div class="pilihan-tema">
+            <label class="tema tema-klasik"><input type="radio" name="tema" value="klasik" checked><span>Klasik</span></label>
+            <label class="tema tema-minimal"><input type="radio" name="tema" value="minimal"><span>Minimal</span></label>
+            <label class="tema tema-bunga"><input type="radio" name="tema" value="bunga"><span>Bunga</span></label>
+          </div>
+          <div class="kisi-2">
+            <div>
+              <label for="agama">Salam pembuka dan penutup</label>
+              <select id="agama" name="agama">
+                <option value="umum">Umum</option>
+                <option value="islam">Islam</option>
+                <option value="kristen">Kristen</option>
+                <option value="katolik">Katolik</option>
+                <option value="hindu">Hindu</option>
+                <option value="buddha">Buddha</option>
+                <option value="konghucu">Konghucu</option>
+              </select>
+            </div>
+            <div>
+              <label for="urutan">Urutan nama</label>
+              <select id="urutan" name="urutan">
+                <option value="pria-wanita">Pria lalu wanita</option>
+                <option value="wanita-pria">Wanita lalu pria</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="kartu">
+          <legend>2. Mempelai pria</legend>
+          <div class="kisi-2">
+            <div>
+              <label for="pria-nama">Nama lengkap</label>
+              <input id="pria-nama" name="pria.nama" maxlength="80" placeholder="Andi Pratama, S.Kom." autocomplete="off">
+            </div>
+            <div>
+              <label for="pria-panggilan">Nama panggilan</label>
+              <input id="pria-panggilan" name="pria.panggilan" maxlength="30" placeholder="Andi" autocomplete="off">
+            </div>
+          </div>
+          <label for="pria-ortu">Putra dari</label>
+          <input id="pria-ortu" name="pria.ortu" maxlength="160" placeholder="Bapak Hendra &amp; Ibu Ratna" autocomplete="off">
+        </fieldset>
+
+        <fieldset class="kartu">
+          <legend>3. Mempelai wanita</legend>
+          <div class="kisi-2">
+            <div>
+              <label for="wanita-nama">Nama lengkap</label>
+              <input id="wanita-nama" name="wanita.nama" maxlength="80" placeholder="Sari Lestari, S.Pd." autocomplete="off">
+            </div>
+            <div>
+              <label for="wanita-panggilan">Nama panggilan</label>
+              <input id="wanita-panggilan" name="wanita.panggilan" maxlength="30" placeholder="Sari" autocomplete="off">
+            </div>
+          </div>
+          <label for="wanita-ortu">Putri dari</label>
+          <input id="wanita-ortu" name="wanita.ortu" maxlength="160" placeholder="Bapak Sutrisno &amp; Ibu Wulandari" autocomplete="off">
+        </fieldset>
+
+        <fieldset class="kartu">
+          <legend>4. Acara</legend>
+          <p class="petunjuk">Misalnya akad nikah, pemberkatan, dan resepsi. Maksimal 4 acara.</p>
+          <div id="daftar-acara" class="daftar-item"></div>
+          <button id="tambah-acara" class="tombol tombol-kedua" type="button">+ Tambah acara</button>
+        </fieldset>
+
+        <fieldset class="kartu">
+          <legend>5. Kutipan (opsional)</legend>
+          <label for="kutipan">Ayat, doa, atau kata-kata untuk undangan</label>
+          <textarea id="kutipan" name="kutipan" rows="4" maxlength="600"></textarea>
+        </fieldset>
+
+        <fieldset class="kartu">
+          <legend>6. Foto dan musik (opsional)</legend>
+          <label for="foto">Tautan foto berdua</label>
+          <input id="foto" name="foto" type="url" maxlength="500" placeholder="https://i.postimg.cc/.../foto.jpg" autocomplete="off">
+          <p class="petunjuk">Unggah foto ke layanan gambar gratis seperti postimages.org, lalu tempel <em>tautan langsung</em> yang berakhiran .jpg atau .png. Tautan Google Drive biasa tidak bisa tampil.</p>
+          <label for="musik">Tautan musik (MP3)</label>
+          <input id="musik" name="musik" type="url" maxlength="500" placeholder="https://.../lagu.mp3" autocomplete="off">
+          <p class="petunjuk">Gunakan berkas MP3 yang boleh Anda pakai, misalnya musik bebas royalti. Musik mulai diputar saat tamu menekan "Buka Undangan".</p>
+        </fieldset>
+
+        <fieldset class="kartu">
+          <legend>7. Konfirmasi kehadiran (opsional)</legend>
+          <label for="wa">Nomor WhatsApp penerima konfirmasi</label>
+          <input id="wa" name="wa" type="tel" inputmode="tel" maxlength="20" placeholder="0812 3456 7890" autocomplete="off">
+          <p id="info-wa" class="petunjuk">Tamu mengisi nama, kehadiran, dan ucapan, lalu pesannya terkirim ke nomor ini lewat WhatsApp.</p>
+        </fieldset>
+
+        <fieldset class="kartu">
+          <legend>8. Amplop digital (opsional)</legend>
+          <p class="petunjuk">Rekening bank atau dompet digital. Maksimal 3.</p>
+          <div id="daftar-amplop" class="daftar-item"></div>
+          <button id="tambah-amplop" class="tombol tombol-kedua" type="button">+ Tambah rekening</button>
+        </fieldset>
+      </form>
+
+      <section id="bagian-bagikan" class="kartu bagikan" aria-labelledby="judul-bagikan">
+        <h2 id="judul-bagikan">9. Bagikan undangan</h2>
+        <ul id="galat-terbit" class="galat-terbit" aria-live="polite"></ul>
+
+        <label for="tautan-umum">Tautan undangan (tanpa nama tamu)</label>
+        <div class="baris-input">
+          <input id="tautan-umum" readonly>
+          <button id="salin-tautan" class="tombol" type="button">Salin</button>
+          <a id="buka-tautan" class="tombol tombol-kedua" href="undangan.html" target="_blank" rel="noopener">Buka</a>
+        </div>
+        <p id="panjang-tautan" class="petunjuk"></p>
+
+        <label for="daftar-nama-tamu">Daftar nama tamu, satu nama per baris</label>
+        <textarea id="daftar-nama-tamu" rows="5" placeholder="Bapak Budi Santoso &amp; Keluarga&#10;Ibu Rina&#10;Teman-teman Kantor"></textarea>
+        <p class="petunjuk">Setiap tamu mendapat tautan berisi namanya di sampul undangan.</p>
+
+        <details>
+          <summary>Ubah template pesan WhatsApp</summary>
+          <p class="petunjuk">Penanda {tamu}, {tautan}, dan {pasangan} diganti otomatis.</p>
+          <label class="visually-hidden" for="template-pesan">Template pesan</label>
+          <textarea id="template-pesan" rows="10"></textarea>
+          <button id="reset-template" class="tombol tombol-kedua" type="button">Kembalikan template bawaan</button>
+        </details>
+
+        <div id="kepala-daftar-tamu" class="kepala-daftar" hidden>
+          <p id="jumlah-tamu"></p>
+          <button id="salin-semua" class="tombol tombol-kedua" type="button">Salin semua tautan</button>
+        </div>
+        <ol id="hasil-tamu" class="hasil-tamu"></ol>
+      </section>
+
+      <section class="kartu catatan" aria-labelledby="judul-catatan">
+        <h2 id="judul-catatan">Perlu diketahui</h2>
+        <ul>
+          <li>Isi undangan, termasuk nomor rekening, bisa dilihat oleh siapa pun yang memegang tautannya.</li>
+          <li>Kalau undangan diubah, tautan berubah. Bagikan ulang tautan yang baru, karena tautan lama tetap menampilkan isi lama.</li>
+          <li>Draf tersimpan otomatis di peramban ini. Simpan tautan undangan supaya bisa diubah dari perangkat lain.</li>
+        </ul>
+      </section>
+    </div>
+
+    <aside id="panel-pratinjau" class="panel-pratinjau" aria-label="Pratinjau undangan">
+      <div class="bingkai-hp">
+        <iframe id="pratinjau" title="Pratinjau undangan" src="undangan.html#preview=1"></iframe>
+      </div>
+      <button id="tutup-pratinjau" class="tombol tutup-pratinjau" type="button">Tutup pratinjau</button>
+    </aside>
+  </main>
+
+  <button id="buka-pratinjau" class="tombol tombol-mengambang" type="button" aria-controls="panel-pratinjau" aria-expanded="false">Lihat pratinjau</button>
+
+  <footer class="kaki">
+    <p>Gratis dan bersumber terbuka (lisensi MIT). Tidak ada data yang dikirim ke server kami.</p>
+  </footer>
+
+  <p id="notifikasi" class="notifikasi" role="status" aria-live="polite"></p>
+
+  <template id="tpl-acara">
+    <div class="item">
+      <div class="kepala-item">
+        <p class="judul-item"></p>
+        <button class="hapus-item" type="button">Hapus</button>
+      </div>
+      <div class="kisi-2">
+        <label>Nama acara<input data-f="judul" maxlength="40" placeholder="Akad Nikah" autocomplete="off"></label>
+        <label>Tanggal<input data-f="tanggal" type="date"></label>
+      </div>
+      <div class="kisi-3">
+        <label>Mulai<input data-f="mulai" type="time"></label>
+        <label>Selesai<input data-f="selesai" type="time"></label>
+        <label>Zona
+          <select data-f="zona"><option>WIB</option><option>WITA</option><option>WIT</option></select>
+        </label>
+      </div>
+      <label>Nama tempat<input data-f="tempat" maxlength="120" placeholder="Masjid Al-Ikhlas" autocomplete="off"></label>
+      <label>Alamat<textarea data-f="alamat" rows="2" maxlength="300" placeholder="Jl. Melati No. 10, Bandung"></textarea></label>
+      <label>Tautan Google Maps (opsional)<input data-f="peta" type="url" maxlength="500" placeholder="https://maps.app.goo.gl/..." autocomplete="off"></label>
+    </div>
+  </template>
+
+  <template id="tpl-amplop">
+    <div class="item">
+      <div class="kepala-item">
+        <p class="judul-item"></p>
+        <button class="hapus-item" type="button">Hapus</button>
+      </div>
+      <div class="kisi-3">
+        <label>Bank atau dompet<input data-f="bank" maxlength="40" placeholder="BCA" autocomplete="off"></label>
+        <label>Nomor<input data-f="nomor" maxlength="40" inputmode="numeric" placeholder="1234567890" autocomplete="off"></label>
+        <label>Atas nama<input data-f="atasNama" maxlength="80" placeholder="Sari Lestari" autocomplete="off"></label>
+      </div>
+    </div>
+  </template>
+
+  <script type="module" src="js/editor.js"></script>
+</body>
+</html>
