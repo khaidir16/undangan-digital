@@ -4,8 +4,8 @@ export const MAKS_TAMU = 500;
 
 /** @typedef {{ nama: string, hp: string, hpSalah: boolean }} Tamu */
 
-// A phone number needs at least six digits, so degrees such as "S.Kom." stay in the name.
-const NOMOR_DI_AKHIR = /^(.*?)[\s,;|]+(\+?\(?\d[\d\s().-]{5,}\d)$/;
+// Without a comma before it, a number must start like a phone number, so "Angkatan 1998 - 2001" stays a name.
+const NOMOR_DI_AKHIR = /^(.*?)(?:\s*[,;|][\s,;|]*|\s+(?=\+|\(?0|\(?(?:62|8)(?:\D*\d){7}))(\+?\(?\d[\d\s().-]{5,}\d)$/;
 
 /**
  * Accepts Indonesian mobile numbers and international numbers that start with +.
@@ -13,7 +13,7 @@ const NOMOR_DI_AKHIR = /^(.*?)[\s,;|]+(\+?\(?\d[\d\s().-]{5,}\d)$/;
  * @returns {string} digits for wa.me, or '' when invalid
  */
 export function nomorTamu(value) {
-  const lokal = normalizeWhatsApp(value.replace(/^\s*\+?62\s*\(?0\)?/, '62'));
+  const lokal = normalizeWhatsApp(value);
   if (lokal) return lokal;
   const digit = value.replace(/\D/g, '');
   return value.trim().startsWith('+') && !digit.startsWith('62') && /^[1-9]\d{7,14}$/.test(digit) ? digit : '';
@@ -58,6 +58,14 @@ export function uraiTamu(isi) {
 }
 
 /**
+ * @param {string} isi one guest per line
+ * @returns {number} filled lines that uraiTamu leaves out: repeated names, lines without a name, or guests over the limit
+ */
+export function barisDilewati(isi) {
+  return isi.split('\n').filter((baris) => baris.trim()).length - uraiTamu(isi).length;
+}
+
+/**
  * CSV with a byte order mark, so Excel reads accented names correctly. Cells that start with
  * a formula character get a leading apostrophe, because spreadsheets would execute them.
  * @param {(string | number)[][]} baris
@@ -66,7 +74,7 @@ export function uraiTamu(isi) {
 export function buatCsv(baris) {
   const sel = (/** @type {string | number} */ nilai) => {
     const aman = typeof nilai === 'string' && /^[=+\-@\t\r]/.test(nilai) ? `'${nilai}` : String(nilai);
-    return /[",\r\n]/.test(aman) ? `"${aman.replace(/"/g, '""')}"` : aman;
+    return /[",;\t\r\n]/.test(aman) ? `"${aman.replace(/"/g, '""')}"` : aman;
   };
   return `\uFEFF${baris.map((b) => b.map(sel).join(',')).join('\r\n')}\r\n`;
 }

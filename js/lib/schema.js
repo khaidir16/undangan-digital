@@ -101,8 +101,9 @@ function daftar(value, max) {
  * @returns {string}
  */
 export function safeUrl(value) {
-  const raw = teks(value, BATAS.url);
-  if (!raw) return '';
+  // A cut-off URL would point to the wrong place, so a URL over the limit is rejected.
+  const raw = teks(value, BATAS.url + 1);
+  if (!raw || raw.length > BATAS.url) return '';
   try {
     const url = new URL(raw);
     return url.protocol === 'https:' ? url.href : '';
@@ -116,7 +117,9 @@ export function safeUrl(value) {
  * @returns {string} number in 62xxxxxxxxxx form, or '' when invalid
  */
 export function normalizeWhatsApp(value) {
-  let digits = typeof value === 'string' ? value.replace(/\D/g, '') : '';
+  // Codes such as +81 or +852 start with 8, so the 8-prefix rule below would read them as Indonesian.
+  if (typeof value !== 'string' || /^\s*\+\s*(?!62)\d/.test(value)) return '';
+  let digits = value.replace(/^\s*\+?62\s*\(?0\)?/, '62').replace(/\D/g, '');
   if (digits.startsWith('0')) digits = `62${digits.slice(1)}`;
   else if (digits.startsWith('8')) digits = `62${digits}`;
   return /^628\d{7,12}$/.test(digits) ? digits : '';

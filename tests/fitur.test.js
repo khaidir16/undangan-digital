@@ -8,7 +8,7 @@ import { buatIcs } from '../js/lib/kalender.js';
 import { matriksQr } from '../js/lib/qr.js';
 import { bacaQris, crc16 } from '../js/lib/qris.js';
 import { daftarFoto, namaInstagram, normalizeInvitation, ringkas } from '../js/lib/schema.js';
-import { buatCsv, nomorTamu, uraiTamu } from '../js/lib/tamu.js';
+import { MAKS_TAMU, barisDilewati, buatCsv, nomorTamu, uraiTamu } from '../js/lib/tamu.js';
 import { bacaTiket, isiTiket, kodeUndangan } from '../js/lib/tiket.js';
 
 const tag = (/** @type {string} */ id, /** @type {string} */ v) => id + String(v.length).padStart(2, '0') + v;
@@ -103,16 +103,26 @@ test('uraiTamu memisahkan nomor tanpa memotong gelar', () => {
 
 test('uraiTamu mempertahankan keterangan angka yang pendek', () => {
   assert.equal(uraiTamu('Keluarga RT 05')[0].nama, 'Keluarga RT 05');
-  assert.equal(uraiTamu('Angkatan 2010')[0].nama, 'Angkatan 2010');
+  for (const nama of ['Angkatan 2010', 'Angkatan 1998 - 2001', 'Angkatan 80 - 1985']) {
+    assert.deepEqual(uraiTamu(nama), [{ nama, hp: '', hpSalah: false }]);
+  }
+  assert.deepEqual(uraiTamu('Kelas 2019 0812 3456 7890'), [{ nama: 'Kelas 2019', hp: '6281234567890', hpSalah: false }]);
+});
+
+test('barisDilewati menghitung nama kembar dan tamu yang melebihi batas', () => {
+  assert.equal(barisDilewati('Budi\n\nbudi\nCici'), 1);
+  assert.equal(barisDilewati(Array.from({ length: MAKS_TAMU + 3 }, (_, i) => `Tamu ${i}`).join('\n')), 3);
 });
 
 test('nomorTamu menerima +62 (0) dan menolak nomor luar negeri tanpa +', () => {
   assert.equal(nomorTamu('+62 (0)812 3456 7890'), '6281234567890');
   assert.equal(nomorTamu('6591234567'), '');
+  assert.equal(nomorTamu('+81 90 1234 5678'), '819012345678');
+  assert.equal(nomorTamu('+852 9123 4567'), '85291234567');
 });
 
 test('buatCsv mengutip koma dan mematikan rumus', () => {
-  assert.equal(buatCsv([['Andi, S.Kom.', 2], ['=1+1', 'a"b']]), '\uFEFF"Andi, S.Kom.",2\r\n\'=1+1,"a""b"\r\n');
+  assert.equal(buatCsv([['Andi, S.Kom.', 2], ['=1+1', 'a"b'], ['Budi; Rina', 1]]), '\uFEFF"Andi, S.Kom.",2\r\n\'=1+1,"a""b"\r\n"Budi; Rina",1\r\n');
 });
 
 test('tiket terbaca kembali dan kodenya tidak berubah ketika tanggal berubah', () => {

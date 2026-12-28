@@ -56,6 +56,7 @@ test('safeUrl hanya menerima https', () => {
   assert.equal(safeUrl('http://contoh.id'), '');
   assert.equal(safeUrl('data:text/html,hai'), '');
   assert.equal(safeUrl('bukan url'), '');
+  assert.equal(safeUrl(`https://contoh.id/${'a'.repeat(BATAS.url)}`), '');
 });
 
 test('nomor WhatsApp dinormalkan ke format 62', () => {
@@ -63,6 +64,8 @@ test('nomor WhatsApp dinormalkan ke format 62', () => {
   assert.equal(normalizeWhatsApp('+62 812 3456 7890'), '6281234567890');
   assert.equal(normalizeWhatsApp('81234567890'), '6281234567890');
   assert.equal(normalizeWhatsApp('12345'), '');
+  assert.equal(normalizeWhatsApp('+81 90 1234 5678'), '');
+  assert.equal(normalizeWhatsApp('+62 (0)812 3456 7890'), '6281234567890');
 });
 
 test('publishErrors meminta nama kedua mempelai dan satu acara bertanggal', () => {
