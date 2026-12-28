@@ -1,3 +1,5 @@
+import { atributHias, variabelCss } from './templat.js';
+
 /**
  * @param {string} tag
  * @param {{ className?: string, text?: string, attrs?: Record<string, string> }} [options]
@@ -11,6 +13,20 @@ export function el(tag, { className, text, attrs } = {}, children = []) {
   for (const [key, value] of Object.entries(attrs ?? {})) node.setAttribute(key, value);
   node.append(...children);
   return node;
+}
+
+/**
+ * Applies the colors, fonts, and decoration of a template to an element.
+ * A photo cover falls back to the centered cover when there is no photo.
+ * @param {HTMLElement} node
+ * @param {import('./templat.js').Templat} tp
+ * @param {boolean} adaFoto
+ */
+export function terapkanTemplat(node, tp, adaFoto) {
+  for (const [nama, nilai] of Object.entries(variabelCss(tp))) node.style.setProperty(nama, nilai);
+  const hias = atributHias(tp);
+  if (hias.sampul === 'foto' && !adaFoto) hias.sampul = 'tengah';
+  Object.assign(node.dataset, hias);
 }
 
 /**

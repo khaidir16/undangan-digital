@@ -12,9 +12,11 @@ import {
   mapsEmbedUrl,
   mapsLinkUrl,
   namaPasangan,
+  namaPendek,
   rsvpWhatsAppUrl,
 } from './lib/format.js';
-import { el, salinDanBeriTahu } from './lib/dom.js';
+import { el, salinDanBeriTahu, terapkanTemplat } from './lib/dom.js';
+import { cariTemplat, denganFont, fontTemplat, urlFont } from './lib/templat.js';
 
 /** @typedef {import('./lib/schema.js').Invitation} Invitation */
 /** @typedef {import('./lib/schema.js').Acara} Acara */
@@ -27,15 +29,6 @@ const state = {
   timerHitung: 0,
   renderToken: 0,
 };
-
-/**
- * @param {Mempelai} m
- * @param {string} fallback
- * @returns {string}
- */
-function namaPendek(m, fallback) {
-  return m.panggilan || m.nama.split(' ')[0] || fallback;
-}
 
 /**
  * @param {Invitation} inv
@@ -76,6 +69,31 @@ function renderSampul(inv, tamu) {
   $('sampul-tanggal').textContent = pertama ? formatTanggal(pertama.tanggal) : '';
   $('kepada').hidden = !tamu;
   $('nama-tamu').textContent = tamu;
+
+  const inisial = (/** @type {Mempelai} */ m) => namaPendek(m, '').charAt(0).toUpperCase();
+  /** @type {HTMLElement} */ ($('monogram').firstElementChild).textContent =
+    [inisial(a.data), inisial(b.data)].filter(Boolean).join('&');
+
+  const pakaiFoto = document.body.dataset.sampul === 'foto';
+  const sampulFoto = /** @type {HTMLImageElement} */ ($('sampul-foto'));
+  sampulFoto.hidden = !pakaiFoto;
+  $('sampul').classList.toggle('ada-foto', pakaiFoto);
+  if (pakaiFoto && sampulFoto.src !== inv.foto) {
+    sampulFoto.onerror = () => {
+      sampulFoto.hidden = true;
+      $('sampul').classList.remove('ada-foto');
+    };
+    sampulFoto.src = inv.foto;
+  }
+}
+
+/** @param {Invitation} inv */
+function terapkanTampilan(inv) {
+  const tp = denganFont(cariTemplat(inv.tema), inv.font);
+  terapkanTemplat(document.body, tp, Boolean(inv.foto));
+  const link = /** @type {HTMLLinkElement} */ ($('font-templat'));
+  const url = urlFont(fontTemplat(tp));
+  if (link.href !== url) link.href = url;
 }
 
 /** @param {Invitation} inv */
@@ -235,7 +253,7 @@ function renderMusik(inv, preview) {
  */
 function render(inv, tamu, preview) {
   state.inv = inv;
-  document.body.dataset.tema = inv.tema;
+  terapkanTampilan(inv);
   document.title = `Undangan Pernikahan ${namaPasangan(inv)}`.trim();
   $('galat').hidden = true;
   $('sampul').hidden = false;

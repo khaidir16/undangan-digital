@@ -1,10 +1,14 @@
 // Every value that comes from a link or a form passes through normalizeInvitation,
 // so the renderer can trust the shape, the lengths, and the URL schemes.
 
-export const TEMA = /** @type {const} */ (['klasik', 'minimal', 'bunga']);
+import { ID_FONT, ID_TEMPLAT, TEMPLAT_BAWAAN } from './templat.js';
+
+export const TEMA = ID_TEMPLAT;
 export const AGAMA = /** @type {const} */ (['umum', 'islam', 'kristen', 'katolik', 'hindu', 'buddha', 'konghucu']);
 export const ZONA = /** @type {const} */ (['WIB', 'WITA', 'WIT']);
 export const URUTAN = /** @type {const} */ (['pria-wanita', 'wanita-pria']);
+// An empty font name means "use the template's font".
+const PILIHAN_FONT = Object.freeze(['', ...ID_FONT]);
 
 export const BATAS = Object.freeze({
   nama: 80,
@@ -26,7 +30,8 @@ export const BATAS = Object.freeze({
  * @typedef {{ judul: string, tanggal: string, mulai: string, selesai: string, zona: string,
  *   tempat: string, alamat: string, peta: string }} Acara
  * @typedef {{ bank: string, nomor: string, atasNama: string }} Amplop
- * @typedef {{ v: 1, tema: string, agama: string, urutan: string, pria: Mempelai, wanita: Mempelai,
+ * @typedef {{ nama: string, judul: string, badan: string }} PilihanFont
+ * @typedef {{ v: 1, tema: string, font: PilihanFont, agama: string, urutan: string, pria: Mempelai, wanita: Mempelai,
  *   kutipan: string, acara: Acara[], foto: string, musik: string, wa: string, amplop: Amplop[] }} Invitation
  */
 
@@ -164,6 +169,19 @@ function amplop(src) {
 }
 
 /**
+ * @param {unknown} value
+ * @returns {PilihanFont}
+ */
+function pilihanFont(value) {
+  const src = isObject(value) ? value : {};
+  return {
+    nama: pilih(src.nama, PILIHAN_FONT, ''),
+    judul: pilih(src.judul, PILIHAN_FONT, ''),
+    badan: pilih(src.badan, PILIHAN_FONT, ''),
+  };
+}
+
+/**
  * @param {unknown} raw untrusted data from a link, a draft, or a form
  * @returns {Invitation}
  */
@@ -171,7 +189,8 @@ export function normalizeInvitation(raw) {
   const src = isObject(raw) ? raw : {};
   return {
     v: 1,
-    tema: pilih(src.tema, TEMA, 'klasik'),
+    tema: pilih(src.tema, TEMA, TEMPLAT_BAWAAN),
+    font: pilihanFont(src.font),
     agama: pilih(src.agama, AGAMA, 'umum'),
     urutan: pilih(src.urutan, URUTAN, 'pria-wanita'),
     pria: mempelai(src.pria),

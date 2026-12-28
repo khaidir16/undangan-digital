@@ -13,10 +13,11 @@
   <link rel="icon" href="assets/ikon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Josefin+Sans:wght@300;400;600&display=swap">
+  <link id="font-templat" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Josefin+Sans:wght@300;400;600&display=swap">
+  <link rel="stylesheet" href="css/templat.css">
   <link rel="stylesheet" href="css/undangan.css">
 </head>
-<body data-tema="klasik">
+<body data-ornamen="klasik" data-sudut="none" data-pola="polos" data-sampul="tengah">
   <section id="galat" class="galat" hidden>
     <div class="ornamen" aria-hidden="true"></div>
     <h1>Undangan tidak dapat dibuka</h1>
@@ -25,7 +26,11 @@
   </section>
 
   <section id="sampul" class="sampul" aria-labelledby="sampul-nama" hidden>
+    <img id="sampul-foto" class="sampul-foto" alt="" decoding="async" referrerpolicy="no-referrer" hidden>
+    <span class="sudut sudut-a" aria-hidden="true"></span>
+    <span class="sudut sudut-b" aria-hidden="true"></span>
     <div class="sampul-isi">
+      <p id="monogram" class="monogram" aria-hidden="true"><span></span></p>
       <p class="label-kecil">Undangan Pernikahan</p>
       <div class="ornamen" aria-hidden="true"></div>
       <h1 id="sampul-nama" class="nama-skrip">

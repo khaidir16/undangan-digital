@@ -1,0 +1,242 @@
+/*
+ * Shared template decoration for the guest page and the gallery cards in the editor.
+ * Colors and fonts come from custom properties set by js/lib/templat.js; the variants
+ * are selected with data-ornamen, data-sudut, data-pola, and data-sampul.
+ * Sizes use em so a gallery card can scale the whole cover with one font-size.
+ */
+
+/* ---------- Background patterns ---------- */
+
+[data-pola] {
+  --pola-c: var(--pola-warna);
+}
+
+.sampul {
+  --pola-c: var(--pola-warna-sampul);
+}
+
+[data-pola="titik"],
+[data-pola="titik"] .sampul {
+  --pola-gambar: radial-gradient(var(--pola-c) 0.1em, transparent 0.14em);
+  --pola-ukuran: 1.4em 1.4em;
+}
+
+[data-pola="kawung"],
+[data-pola="kawung"] .sampul {
+  --pola-gambar:
+    radial-gradient(circle at 0 0, transparent 0.7em, var(--pola-c) 0.74em 0.8em, transparent 0.84em),
+    radial-gradient(circle at 100% 0, transparent 0.7em, var(--pola-c) 0.74em 0.8em, transparent 0.84em),
+    radial-gradient(circle at 0 100%, transparent 0.7em, var(--pola-c) 0.74em 0.8em, transparent 0.84em),
+    radial-gradient(circle at 100% 100%, transparent 0.7em, var(--pola-c) 0.74em 0.8em, transparent 0.84em);
+  --pola-ukuran: 1.6em 1.6em;
+}
+
+[data-pola="diagonal"],
+[data-pola="diagonal"] .sampul {
+  --pola-gambar: repeating-linear-gradient(45deg, var(--pola-c) 0 0.07em, transparent 0.07em 0.9em);
+  --pola-ukuran: auto;
+}
+
+[data-pola="kisi"],
+[data-pola="kisi"] .sampul {
+  --pola-gambar:
+    linear-gradient(var(--pola-c) 0.07em, transparent 0.07em),
+    linear-gradient(90deg, var(--pola-c) 0.07em, transparent 0.07em);
+  --pola-ukuran: 1.75em 1.75em;
+}
+
+[data-pola="kotak"],
+[data-pola="kotak"] .sampul {
+  --pola-gambar: conic-gradient(var(--pola-c) 25%, transparent 0 50%, var(--pola-c) 0 75%, transparent 0);
+  --pola-ukuran: 2.5em 2.5em;
+}
+
+/* ---------- Cover ---------- */
+
+.sampul {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--sampul-latar);
+  color: var(--sampul-teks);
+}
+
+.sampul::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--pola-gambar, none);
+  background-size: var(--pola-ukuran, auto);
+  pointer-events: none;
+}
+
+.sampul-isi {
+  position: relative;
+}
+
+.sampul-foto {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sampul.ada-foto::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--sampul-1) 74%, transparent),
+    color-mix(in srgb, var(--sampul-2) 90%, transparent) 75%
+  );
+}
+
+[data-sampul="lengkung"] .sampul-isi {
+  max-width: 22em;
+  padding: 4.75em 1.75em 2.25em;
+  border: 1px solid color-mix(in srgb, var(--sampul-teks) 45%, transparent);
+  border-radius: 50% 50% 1.25em 1.25em / 28% 28% 1.25em 1.25em;
+  background: color-mix(in srgb, var(--sampul-teks) 6%, transparent);
+}
+
+[data-sampul="bingkai"] .sampul-isi {
+  max-width: 22em;
+  padding: 2.5em 1.5em;
+  border: 1px solid color-mix(in srgb, var(--sampul-teks) 55%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--sampul-teks) 55%, transparent);
+  outline-offset: 0.4em;
+}
+
+.monogram {
+  display: none;
+}
+
+[data-sampul="monogram"] .monogram {
+  display: grid;
+  place-items: center;
+  width: 5.5em;
+  aspect-ratio: 1;
+  margin: 0 auto 1em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.3em transparent, 0 0 0 calc(0.3em + 1px) color-mix(in srgb, currentColor 45%, transparent);
+  font-family: var(--font-nama);
+  font-style: var(--gaya-nama);
+  line-height: 1;
+}
+
+.monogram span {
+  font-size: calc(2.1em * var(--skala-nama, 1));
+}
+
+/* ---------- Corner decoration ---------- */
+
+.sudut {
+  position: absolute;
+  width: var(--ukuran-sudut, 7em);
+  aspect-ratio: 1;
+  background-color: currentColor;
+  opacity: 0.85;
+  pointer-events: none;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.sudut-a {
+  top: var(--jarak-sudut, 0.75em);
+  left: var(--jarak-sudut, 0.75em);
+}
+
+.sudut-b {
+  right: var(--jarak-sudut, 0.75em);
+  bottom: var(--jarak-sudut, 0.75em);
+  transform: rotate(180deg);
+}
+
+[data-sudut="none"] .sudut {
+  display: none;
+}
+
+[data-sudut="garis"] .sudut {
+  -webkit-mask-image: url("../assets/sudut-garis.svg");
+  mask-image: url("../assets/sudut-garis.svg");
+}
+
+[data-sudut="daun"] .sudut {
+  -webkit-mask-image: url("../assets/sudut-daun.svg");
+  mask-image: url("../assets/sudut-daun.svg");
+}
+
+[data-sudut="bunga"] .sudut {
+  -webkit-mask-image: url("../assets/sudut-bunga.svg");
+  mask-image: url("../assets/sudut-bunga.svg");
+}
+
+[data-sudut="deco"] .sudut {
+  -webkit-mask-image: url("../assets/sudut-deco.svg");
+  mask-image: url("../assets/sudut-deco.svg");
+}
+
+/* ---------- Divider ornament ---------- */
+
+.ornamen {
+  display: block;
+  width: min(13em, 70%);
+  height: 2em;
+  margin: 1em auto;
+  background-color: currentColor;
+  color: var(--aksen);
+  -webkit-mask: url("../assets/ornamen.svg") center / contain no-repeat;
+  mask: url("../assets/ornamen.svg") center / contain no-repeat;
+}
+
+.sampul .ornamen {
+  color: var(--sampul-teks);
+}
+
+[data-ornamen="garis"] .ornamen {
+  -webkit-mask-image: url("../assets/ornamen-garis.svg");
+  mask-image: url("../assets/ornamen-garis.svg");
+}
+
+[data-ornamen="daun"] .ornamen {
+  -webkit-mask-image: url("../assets/ornamen-daun.svg");
+  mask-image: url("../assets/ornamen-daun.svg");
+}
+
+[data-ornamen="bunga"] .ornamen {
+  -webkit-mask-image: url("../assets/ornamen-bunga.svg");
+  mask-image: url("../assets/ornamen-bunga.svg");
+}
+
+[data-ornamen="deco"] .ornamen {
+  -webkit-mask-image: url("../assets/ornamen-deco.svg");
+  mask-image: url("../assets/ornamen-deco.svg");
+}
+
+[data-ornamen="titik"] .ornamen {
+  -webkit-mask-image: url("../assets/ornamen-titik.svg");
+  mask-image: url("../assets/ornamen-titik.svg");
+}
+
+[data-ornamen="gelombang"] .ornamen {
+  -webkit-mask-image: url("../assets/ornamen-gelombang.svg");
+  mask-image: url("../assets/ornamen-gelombang.svg");
+}
+
+/* ---------- Template typography ---------- */
+
+.nama-skrip {
+  font-family: var(--font-nama);
+  font-style: var(--gaya-nama, normal);
+  font-weight: 400;
+}

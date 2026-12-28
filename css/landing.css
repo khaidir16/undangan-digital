@@ -1,0 +1,448 @@
+/* Landing sections and the template gallery of the editor page. */
+
+:root {
+  --font-tampilan: "Playfair Display", Georgia, serif;
+  --lebar-isi: 72rem;
+  --tepi: clamp(1rem, 3vw, 2rem);
+}
+
+.lencana strong,
+.nomor-langkah {
+  font-variant-numeric: lining-nums;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(2.5rem, 6vw, 5rem) max(var(--tepi), (100% - var(--lebar-isi)) / 2) clamp(2rem, 4vw, 3rem);
+  background:
+    radial-gradient(60rem 30rem at 85% 10%, rgb(214 170 110 / 0.28), transparent 70%),
+    radial-gradient(40rem 26rem at 0% 100%, rgb(173 196 170 / 0.3), transparent 70%);
+}
+
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgb(138 90 31 / 0.1);
+  color: var(--aksen);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin-bottom: 1rem;
+  font-family: var(--font-tampilan);
+  font-size: clamp(2.2rem, 1.3rem + 3.6vw, 4rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.hero h1 em {
+  color: var(--aksen);
+}
+
+.hero-sub {
+  max-width: 34rem;
+  margin: 0 0 1.5rem;
+  color: var(--teks-lembut);
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
+}
+
+.tombol-besar {
+  min-height: 3.25rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 999px;
+  font-size: 1.02rem;
+}
+
+.lencana {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lencana li {
+  display: grid;
+}
+
+.lencana strong {
+  font-family: var(--font-tampilan);
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: var(--aksen);
+}
+
+.lencana span {
+  font-size: 0.85rem;
+  color: var(--teks-lembut);
+}
+
+.hero-kartu {
+  position: relative;
+  container-type: inline-size;
+  height: clamp(19rem, 34vw, 30rem);
+}
+
+.hero-kartu .mini {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 46%;
+  font-size: 1.9cqi;
+  box-shadow: 0 24px 50px rgb(40 25 10 / 0.25);
+  animation: melayang 7s ease-in-out infinite;
+}
+
+.hero-kartu .mini:nth-child(1) {
+  transform: translate(-102%, -46%) rotate(-8deg);
+  animation-delay: -2s;
+}
+
+.hero-kartu .mini:nth-child(2) {
+  z-index: 1;
+  transform: translate(-50%, -54%);
+}
+
+.hero-kartu .mini:nth-child(3) {
+  transform: translate(2%, -46%) rotate(8deg);
+  animation-delay: -4s;
+}
+
+@keyframes melayang {
+  50% {
+    translate: 0 -0.6rem;
+  }
+}
+
+/* ---------- Steps ---------- */
+
+.langkah ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  max-width: var(--lebar-isi);
+  margin: 0 auto;
+  padding: 0 var(--tepi);
+  list-style: none;
+}
+
+.langkah li {
+  padding: 1.25rem;
+  border: 1px solid var(--garis);
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 0.7);
+}
+
+.nomor-langkah {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--aksen);
+  color: #ffffff;
+  font-family: var(--font-tampilan);
+  font-weight: 600;
+}
+
+.langkah h3 {
+  margin: 0.6rem 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.langkah p {
+  margin: 0;
+  color: var(--teks-lembut);
+  font-size: 0.95rem;
+}
+
+/* ---------- Template gallery ---------- */
+
+.galeri {
+  scroll-margin-top: 5rem;
+}
+
+.galeri .petunjuk strong {
+  color: var(--teks);
+}
+
+.filter-kategori {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0.25rem 0 0.5rem;
+  padding-bottom: 0.35rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.chip {
+  flex: none;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--garis);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--teks);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--aksen);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--teks);
+  background: var(--teks);
+  color: #ffffff;
+}
+
+.kisi-templat {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr));
+  gap: 1.1rem 0.85rem;
+  margin: 0.5rem 0;
+}
+
+.kartu-templat {
+  /* .mini overrides --aksen and --kartu with template colors, so the ring keeps the editor's. */
+  --cincin: var(--aksen);
+  --cincin-jarak: var(--kartu);
+  position: relative;
+  display: grid;
+  align-content: start;
+  margin: 0;
+  container-type: inline-size;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.pilih-templat {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  min-height: 0;
+  height: 1px;
+  opacity: 0;
+}
+
+.kartu-templat .mini {
+  font-size: 4.15cqi;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.kartu-templat:hover .mini {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgb(40 25 10 / 0.2);
+}
+
+.pilih-templat:focus-visible + .mini {
+  outline: 3px solid var(--cincin);
+  outline-offset: 3px;
+}
+
+.pilih-templat:checked + .mini {
+  box-shadow: 0 0 0 3px var(--cincin-jarak), 0 0 0 6px var(--cincin);
+}
+
+.pilih-templat:checked + .mini::after {
+  content: "✓ Dipakai";
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 3;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--cincin);
+  color: #ffffff;
+  font: 700 0.72rem/1.3 system-ui, sans-serif;
+}
+
+.nama-templat {
+  margin-top: 0.55rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.kategori-templat {
+  color: var(--teks-lembut);
+  font-size: 0.78rem;
+}
+
+/* ---------- Mini cover (gallery and hero) ---------- */
+
+.mini {
+  position: relative;
+  border-radius: 0.8rem;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgb(40 25 10 / 0.12);
+}
+
+.mini .sampul {
+  --ukuran-sudut: 6em;
+  --jarak-sudut: 0.6em;
+  display: grid;
+  place-items: center;
+  height: 34em;
+  padding: 2em 1.5em;
+  text-align: center;
+  font-family: var(--font-badan);
+}
+
+.mini p {
+  margin: 0;
+}
+
+.mini .label-kecil {
+  font-size: 0.85em;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.mini .ornamen {
+  height: 1.8em;
+  margin: 0.6em auto;
+}
+
+.mini .nama-skrip {
+  font-size: calc(3.6em * var(--skala-nama));
+  line-height: 1.1;
+}
+
+.mini .dan {
+  display: block;
+  font-size: 0.55em;
+}
+
+.mini[data-sampul="lengkung"] .sampul-isi {
+  padding: 4em 1.25em 2em;
+}
+
+.mini[data-sampul="bingkai"] .sampul-isi {
+  padding: 2.25em 1.25em;
+}
+
+.mini[data-sampul="monogram"] .monogram {
+  width: 5em;
+  margin-bottom: 0.8em;
+}
+
+/* ---------- Features and FAQ ---------- */
+
+.fitur,
+.tanya {
+  max-width: var(--lebar-isi);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 5vw, 4rem) var(--tepi);
+  scroll-margin-top: 4rem;
+}
+
+.fitur h2,
+.tanya h2 {
+  margin-bottom: 1.5rem;
+  font-family: var(--font-tampilan);
+  font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.5rem);
+  font-weight: 600;
+  text-align: center;
+}
+
+.kisi-fitur {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kisi-fitur li {
+  padding: 1.25rem;
+  border: 1px solid var(--garis);
+  border-radius: var(--radius);
+  background: var(--kartu);
+  box-shadow: var(--bayangan);
+}
+
+.kisi-fitur li::before {
+  content: "";
+  display: block;
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-bottom: 0.75rem;
+  background: var(--aksen);
+  transform: rotate(45deg);
+}
+
+.kisi-fitur h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.kisi-fitur p {
+  margin: 0;
+  color: var(--teks-lembut);
+  font-size: 0.93rem;
+}
+
+.tanya {
+  max-width: 48rem;
+}
+
+.tanya details {
+  border-bottom: 1px solid var(--garis);
+}
+
+.tanya summary {
+  padding: 1rem 0;
+  color: var(--teks);
+  font-size: 1.05rem;
+}
+
+.tanya details p {
+  margin: 0 0 1rem;
+  color: var(--teks-lembut);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-kartu {
+    height: clamp(16rem, 70vw, 24rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-kartu .mini {
+    animation: none;
+  }
+
+  .kartu-templat .mini {
+    transition: none;
+  }
+}

@@ -1,5 +1,5 @@
-:root,
-[data-tema="klasik"] {
+:root {
+  /* Fallback values; js/lib/templat.js overrides them per template. */
   --latar: #f6efe2;
   --kartu: #fffaf0;
   --teks: #3d2b1f;
@@ -7,41 +7,24 @@
   --aksen: #a07a2c;
   --aksen-teks: #fffaf0;
   --garis: rgb(160 122 44 / 0.35);
+  --pola-warna: rgb(160 122 44 / 0.1);
+  --pola-warna-sampul: rgb(242 223 167 / 0.1);
   --sampul-latar: radial-gradient(circle at 50% 30%, #6e2b2b, #3a1414 72%);
+  --sampul-1: #6e2b2b;
+  --sampul-2: #3a1414;
   --sampul-teks: #f2dfa7;
+  --sampul-tombol-teks: #3a1414;
   --font-nama: "Great Vibes", cursive;
   --font-judul: "Cormorant Garamond", Georgia, serif;
   --font-badan: "Josefin Sans", system-ui, sans-serif;
+  --berat-judul: 600;
+  --gaya-nama: normal;
+  --skala-nama: 1;
 
   --radius: 1rem;
   --ruang-bagian: clamp(3rem, 2.5rem + 3vw, 4.5rem);
   --durasi: 700ms;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-[data-tema="minimal"] {
-  --latar: #f7f7f5;
-  --kartu: #ffffff;
-  --teks: #1f1f1f;
-  --teks-lembut: #616161;
-  --aksen: #1f1f1f;
-  --aksen-teks: #ffffff;
-  --garis: #dcdcd8;
-  --sampul-latar: linear-gradient(180deg, #ffffff, #eeece7);
-  --sampul-teks: #1f1f1f;
-  --font-nama: "Cormorant Garamond", Georgia, serif;
-}
-
-[data-tema="bunga"] {
-  --latar: #fbf0f2;
-  --kartu: #ffffff;
-  --teks: #5a3843;
-  --teks-lembut: #85646e;
-  --aksen: #b9667e;
-  --aksen-teks: #ffffff;
-  --garis: rgb(185 102 126 / 0.3);
-  --sampul-latar: linear-gradient(160deg, #f8d7e0, #e7dbf3 55%, #fdf1e4);
-  --sampul-teks: #6b3b4b;
 }
 
 *,
@@ -60,7 +43,10 @@ html {
 
 body {
   margin: 0;
-  background: var(--latar);
+  background-color: var(--latar);
+  background-image: var(--pola-gambar, none);
+  background-size: var(--pola-ukuran, auto);
+  background-attachment: fixed;
   color: var(--teks);
   font-family: var(--font-badan);
   font-weight: 300;
@@ -78,7 +64,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-judul);
-  font-weight: 600;
+  font-weight: var(--berat-judul);
   line-height: 1.2;
   margin: 0 0 0.75rem;
 }
@@ -113,26 +99,10 @@ a {
 }
 
 .nama-skrip {
-  font-family: var(--font-nama);
-  font-weight: 400;
-  font-size: clamp(2.6rem, 2rem + 3vw, 3.6rem);
+  font-size: calc(clamp(2.6rem, 2rem + 3vw, 3.6rem) * var(--skala-nama));
   line-height: 1.15;
   color: var(--aksen);
   margin: 0.5rem 0;
-}
-
-[data-tema="minimal"] .nama-skrip {
-  font-style: italic;
-}
-
-.ornamen {
-  width: min(13rem, 70%);
-  height: 2rem;
-  margin: 1rem auto;
-  background-color: currentColor;
-  color: var(--aksen);
-  -webkit-mask: url("../assets/ornamen.svg") center / contain no-repeat;
-  mask: url("../assets/ornamen.svg") center / contain no-repeat;
 }
 
 .tombol {
@@ -179,17 +149,11 @@ textarea:focus-visible {
   display: grid;
   place-items: center;
   padding: 2rem 1.5rem;
-  background: var(--sampul-latar);
-  color: var(--sampul-teks);
-}
-
-.sampul .ornamen {
-  color: var(--sampul-teks);
 }
 
 .sampul .nama-skrip {
   color: var(--sampul-teks);
-  font-size: clamp(3rem, 2.2rem + 4vw, 4.4rem);
+  font-size: calc(clamp(3rem, 2.2rem + 4vw, 4.4rem) * var(--skala-nama));
 }
 
 .sampul .dan {
@@ -216,12 +180,11 @@ textarea:focus-visible {
 .sampul .tombol {
   background: var(--sampul-teks);
   border-color: var(--sampul-teks);
-  color: #2b1a10;
+  color: var(--sampul-tombol-teks);
 }
 
-[data-tema="minimal"] .sampul .tombol,
-[data-tema="bunga"] .sampul .tombol {
-  color: #ffffff;
+.sampul {
+  --ukuran-sudut: clamp(5.5rem, 4rem + 8vw, 9rem);
 }
 
 /* Content */
@@ -280,6 +243,7 @@ textarea:focus-visible {
 
 .dan-besar {
   font-family: var(--font-nama);
+  font-style: var(--gaya-nama);
   font-size: 3rem;
   color: var(--aksen);
   margin: 0;

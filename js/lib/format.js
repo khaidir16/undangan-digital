@@ -186,9 +186,18 @@ export function hitungMundur(targetMs, nowMs) {
  * @returns {string}
  */
 export function namaPasangan(inv) {
-  const pendek = (/** @type {import('./schema.js').Mempelai} */ m) => m.panggilan || m.nama.split(' ')[0] || '';
   const [a, b] = inv.urutan === 'wanita-pria' ? [inv.wanita, inv.pria] : [inv.pria, inv.wanita];
-  return [pendek(a), pendek(b)].filter(Boolean).join(' & ');
+  return [namaPendek(a), namaPendek(b)].filter(Boolean).join(' & ');
+}
+
+/**
+ * Nickname, else the first word of the full name, else the fallback.
+ * @param {import('./schema.js').Mempelai} m
+ * @param {string} [cadangan]
+ * @returns {string}
+ */
+export function namaPendek(m, cadangan = '') {
+  return m.panggilan || m.nama.split(' ')[0] || cadangan;
 }
 
 const LABEL_KEHADIRAN = { hadir: 'Hadir', tidak: 'Tidak dapat hadir', ragu: 'Masih ragu' };

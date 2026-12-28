@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Undangan Digital Gratis: buat undangan pernikahan online tanpa biaya</title>
   <meta name="description" content="Buat undangan pernikahan digital gratis, tanpa daftar akun dan tanpa iklan. Lengkap dengan nama tamu, peta, hitung mundur, RSVP WhatsApp, dan amplop digital.">
@@ -11,19 +11,69 @@
   <meta property="og:description" content="Buat undangan pernikahan digital gratis, tanpa daftar akun dan tanpa iklan.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/ikon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Parisienne&amp;family=Alex+Brush&amp;family=Pinyon+Script&amp;family=Allura&amp;family=Dancing+Script:wght@500;700&amp;family=Sacramento&amp;family=Italianno&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Playfair+Display:ital,wght@0,400;0,600;1,400&amp;family=Cinzel:wght@400;600&amp;family=Marcellus&amp;family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Lora:ital,wght@0,400;0,600;1,400&amp;family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Prata&amp;family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&amp;family=DM+Serif+Display:ital@0;1&amp;family=Josefin+Sans:wght@300;400;600&amp;family=Montserrat:wght@300;400;600&amp;family=Raleway:wght@300;400;600&amp;family=Quicksand:wght@300;400;600&amp;family=Lato:wght@300;400;700&amp;family=Poppins:wght@300;400;600&amp;family=Nunito+Sans:wght@300;400;600&amp;family=Jost:wght@300;400;600&amp;display=swap">
+  <link rel="stylesheet" href="css/templat.css">
   <link rel="stylesheet" href="css/editor.css">
+  <link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
   <header class="kepala">
     <a class="merek" href="./"><img src="assets/ikon.svg" alt="" width="32" height="32"> Undangan Digital Gratis</a>
-    <a class="tautan-kepala" href="https://github.com/khaidir16/undangan-digital" target="_blank" rel="noopener noreferrer">Kode sumber</a>
+    <nav class="nav-kepala" aria-label="Navigasi utama">
+      <a href="#galeri">Template</a>
+      <a href="#fitur">Fitur</a>
+      <a href="#tanya">Tanya jawab</a>
+      <a class="tombol tombol-kecil" href="#buat">Mulai buat</a>
+    </nav>
   </header>
 
-  <main class="tata-letak">
+  <main>
+  <section class="hero" aria-labelledby="judul-utama">
+    <div class="hero-teks">
+      <p class="eyebrow">Gratis &middot; tanpa akun &middot; tanpa watermark</p>
+      <h1 id="judul-utama">Undangan pernikahan digital yang cantik, <em>gratis selamanya</em></h1>
+      <p class="hero-sub">Pilih satu dari 50 template, isi data acara, lalu kirim tautan berisi nama setiap tamu lewat WhatsApp. Semua fitur terbuka tanpa paket premium.</p>
+      <div class="baris-tombol">
+        <a class="tombol tombol-besar" href="#buat">Mulai buat undangan</a>
+        <a class="tombol tombol-kedua tombol-besar" href="#galeri">Lihat 50 template</a>
+      </div>
+      <ul class="lencana">
+        <li><strong>Rp0</strong><span>tanpa biaya tersembunyi</span></li>
+        <li><strong>50</strong><span>template di 8 kategori</span></li>
+        <li><strong>500</strong><span>tautan nama tamu per daftar</span></li>
+      </ul>
+    </div>
+    <div id="hero-kartu" class="hero-kartu" aria-hidden="true"></div>
+  </section>
+
+  <section class="langkah" aria-labelledby="judul-langkah">
+    <h2 id="judul-langkah" class="visually-hidden">Cara kerja</h2>
+    <ol>
+      <li>
+        <span class="nomor-langkah" aria-hidden="true">1</span>
+        <h3>Pilih template</h3>
+        <p>Elegan, floral, minimalis, rustic, modern, Nusantara, Islami, atau pastel.</p>
+      </li>
+      <li>
+        <span class="nomor-langkah" aria-hidden="true">2</span>
+        <h3>Isi data</h3>
+        <p>Nama mempelai, acara, peta, foto, musik, dan rekening. Pratinjau berubah saat Anda mengetik.</p>
+      </li>
+      <li>
+        <span class="nomor-langkah" aria-hidden="true">3</span>
+        <h3>Bagikan</h3>
+        <p>Tempel daftar tamu, lalu kirim tautan pribadi untuk tiap tamu lewat WhatsApp.</p>
+      </li>
+    </ol>
+  </section>
+
+  <div id="buat" class="tata-letak">
     <div class="panel-form">
-      <section class="pembuka" aria-labelledby="judul-utama">
-        <h1 id="judul-utama">Buat undangan pernikahan digital, gratis selamanya</h1>
-        <p>Tanpa daftar akun, tanpa biaya, tanpa iklan, dan tanpa watermark. Data undangan tersimpan di dalam tautan, bukan di server, jadi undangan Anda tidak akan hilang atau kedaluwarsa.</p>
+      <section class="kartu pembuka" aria-labelledby="judul-buat">
+        <h2 id="judul-buat">Mulai membuat</h2>
+        <p>Data undangan tersimpan di dalam tautan, bukan di server kami. Draf tersimpan otomatis di peramban ini.</p>
         <div class="baris-tombol">
           <button id="isi-contoh" class="tombol tombol-kedua" type="button">Isi dengan contoh</button>
           <button id="kosongkan" class="tombol tombol-kedua" type="button">Kosongkan formulir</button>
@@ -40,14 +90,32 @@
       </section>
 
       <form id="form-undangan" class="form-undangan" novalidate>
-        <fieldset class="kartu">
-          <legend>1. Tampilan</legend>
-          <p class="label">Tema</p>
-          <div class="pilihan-tema">
-            <label class="tema tema-klasik"><input type="radio" name="tema" value="klasik" checked><span>Klasik</span></label>
-            <label class="tema tema-minimal"><input type="radio" name="tema" value="minimal"><span>Minimal</span></label>
-            <label class="tema tema-bunga"><input type="radio" name="tema" value="bunga"><span>Bunga</span></label>
-          </div>
+        <fieldset id="galeri" class="kartu galeri">
+          <legend>1. Pilih template</legend>
+          <p class="petunjuk">Terpilih: <strong id="nama-templat-terpilih">Klasik</strong>. Hasilnya langsung terlihat di pratinjau.</p>
+          <div id="filter-kategori" class="filter-kategori" role="group" aria-label="Saring kategori template"></div>
+          <div id="kisi-templat" class="kisi-templat"></div>
+          <button id="tampilkan-semua" class="tombol tombol-kedua" type="button" aria-controls="kisi-templat">Tampilkan semua 50 template</button>
+          <details id="panel-font" class="panel-font">
+            <summary>Ganti font <span id="jumlah-font" class="ringkasan-font"></span></summary>
+            <p class="petunjuk">Font pilihanmu menggantikan font bawaan template mana pun. Pilih “Bawaan template” untuk kembali.</p>
+            <fieldset class="grup-font">
+              <legend>Font nama mempelai</legend>
+              <div id="kisi-font-nama" class="kisi-font"></div>
+            </fieldset>
+            <div class="kisi-2">
+              <div>
+                <label for="font-judul">Font judul</label>
+                <select id="font-judul" name="font.judul"></select>
+                <p id="contoh-font-judul" class="contoh-font" aria-hidden="true">Resepsi Pernikahan</p>
+              </div>
+              <div>
+                <label for="font-badan">Font teks</label>
+                <select id="font-badan" name="font.badan"></select>
+                <p id="contoh-font-badan" class="contoh-font" aria-hidden="true">Dengan memohon rahmat dan ridho Tuhan, kami mengundang Bapak dan Ibu.</p>
+              </div>
+            </div>
+          </details>
           <div class="kisi-2">
             <div>
               <label for="agama">Salam pembuka dan penutup</label>
@@ -188,12 +256,52 @@
       </div>
       <button id="tutup-pratinjau" class="tombol tutup-pratinjau" type="button">Tutup pratinjau</button>
     </aside>
+  </div>
+
+  <section id="fitur" class="fitur" aria-labelledby="judul-fitur">
+    <h2 id="judul-fitur">Semua fitur terbuka, tanpa paket premium</h2>
+    <ul class="kisi-fitur">
+      <li><h3>Nama tamu di sampul</h3><p>Setiap tamu mendapat tautan sendiri, dan namanya muncul di sampul undangan.</p></li>
+      <li><h3>Hitung mundur dan kalender</h3><p>Tamu melihat sisa hari menuju acara dan bisa menyimpannya ke Google Calendar.</p></li>
+      <li><h3>Peta lokasi</h3><p>Tempel tautan Google Maps, lalu peta dan tombol petunjuk arah tampil di undangan.</p></li>
+      <li><h3>Konfirmasi lewat WhatsApp</h3><p>Tamu mengisi kehadiran dan ucapan, lalu pesannya langsung masuk ke nomor Anda.</p></li>
+      <li><h3>Amplop digital</h3><p>Hingga tiga rekening atau dompet digital, masing-masing dengan tombol salin nomor.</p></li>
+      <li><h3>Musik latar</h3><p>Lagu mulai diputar saat tamu membuka undangan, dengan tombol jeda.</p></li>
+      <li><h3>Tanpa akun dan tanpa server</h3><p>Isi undangan tidak disimpan di database. Tidak ada yang perlu didaftarkan atau dibayar.</p></li>
+      <li><h3>Tidak ada masa aktif</h3><p>Tautan tetap berfungsi selama situs ini online, tanpa perpanjangan paket.</p></li>
+    </ul>
+  </section>
+
+  <section id="tanya" class="tanya" aria-labelledby="judul-tanya">
+    <h2 id="judul-tanya">Tanya jawab</h2>
+    <details>
+      <summary>Benarkah sepenuhnya gratis?</summary>
+      <p>Ya. Situs ini berupa halaman statis di GitHub Pages tanpa server atau database berbayar, jadi tidak ada biaya yang perlu ditagihkan. Kode sumbernya terbuka dengan lisensi MIT.</p>
+    </details>
+    <details>
+      <summary>Di mana data undangan saya disimpan?</summary>
+      <p>Di dalam tautan itu sendiri, setelah tanda #. Bagian itu tidak dikirim ke server mana pun. Siapa pun yang memegang tautan bisa membaca isinya, termasuk nomor rekening.</p>
+    </details>
+    <details>
+      <summary>Bagaimana cara memasang foto?</summary>
+      <p>Unggah foto ke layanan gambar gratis seperti postimages.org, lalu tempel tautan langsung yang berakhiran .jpg atau .png. Template bertanda "sampul foto" memakai foto itu sebagai latar sampul.</p>
+    </details>
+    <details>
+      <summary>Bisakah undangan diubah setelah dibagikan?</summary>
+      <p>Bisa. Tempel tautan lama di bagian "Ubah undangan yang sudah pernah dibuat", ubah isinya, lalu bagikan tautan baru. Tautan lama tetap menampilkan isi lama.</p>
+    </details>
+    <details>
+      <summary>Berapa banyak tamu yang bisa diundang?</summary>
+      <p>Tautan umum bisa dibagikan ke siapa saja tanpa batas. Daftar tautan bernama dibuat hingga 500 nama sekaligus, dan Anda bisa membuat daftar berikutnya setelahnya.</p>
+    </details>
+  </section>
   </main>
 
   <button id="buka-pratinjau" class="tombol tombol-mengambang" type="button" aria-controls="panel-pratinjau" aria-expanded="false">Lihat pratinjau</button>
 
   <footer class="kaki">
     <p>Gratis dan bersumber terbuka (lisensi MIT). Tidak ada data yang dikirim ke server kami.</p>
+    <p><a href="https://github.com/khaidir16/undangan-digital" target="_blank" rel="noopener noreferrer">Kode sumber di GitHub</a></p>
   </footer>
 
   <p id="notifikasi" class="notifikasi" role="status" aria-live="polite"></p>

@@ -62,9 +62,13 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.75rem clamp(1rem, 3vw, 2rem);
-  background: var(--kartu);
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  padding: 0.6rem clamp(1rem, 3vw, 2rem);
+  background: rgb(255 255 255 / 0.85);
   border-bottom: 1px solid var(--garis);
+  backdrop-filter: blur(10px);
 }
 
 .merek {
@@ -76,9 +80,20 @@ a {
   text-decoration: none;
 }
 
-.tautan-kepala {
-  font-size: 0.9rem;
-  white-space: nowrap;
+.nav-kepala {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  font-size: 0.95rem;
+}
+
+.nav-kepala a:not(.tombol) {
+  color: var(--teks);
+  text-decoration: none;
+}
+
+.nav-kepala a:not(.tombol):hover {
+  color: var(--aksen);
 }
 
 .tata-letak {
@@ -87,13 +102,18 @@ a {
   gap: 2rem;
   max-width: 72rem;
   margin: 0 auto;
-  padding: 1.5rem clamp(1rem, 3vw, 2rem) 6rem;
+  padding: 1.5rem clamp(1rem, 3vw, 2rem) 4rem;
+  scroll-margin-top: 4rem;
 }
 
 .panel-form {
   display: grid;
   gap: 1.25rem;
   min-width: 0;
+}
+
+.pembuka h2 {
+  font-size: 1.4rem;
 }
 
 .pembuka p {
@@ -168,7 +188,8 @@ select:focus-visible,
 textarea:focus-visible,
 .tombol:focus-visible,
 summary:focus-visible,
-.tema input:focus-visible + span {
+.chip:focus-visible,
+.nav-kepala a:focus-visible {
   outline: 3px solid var(--aksen);
   outline-offset: 2px;
 }
@@ -200,56 +221,6 @@ summary:focus-visible,
 
 .kisi-3 {
   grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
-}
-
-.pilihan-tema {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.6rem;
-  margin-bottom: 0.5rem;
-}
-
-.tema {
-  margin: 0;
-  cursor: pointer;
-}
-
-.tema input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-}
-
-.tema span {
-  display: grid;
-  place-items: end center;
-  height: 4.5rem;
-  padding: 0.4rem;
-  border-radius: 0.7rem;
-  border: 2px solid transparent;
-  font-weight: 700;
-  box-shadow: inset 0 0 0 1px var(--garis);
-}
-
-.tema-klasik span {
-  background: radial-gradient(circle at 50% 30%, #6e2b2b, #3a1414 75%);
-  color: #f2dfa7;
-}
-
-.tema-minimal span {
-  background: linear-gradient(180deg, #ffffff, #eeece7);
-  color: #1f1f1f;
-}
-
-.tema-bunga span {
-  background: linear-gradient(160deg, #f8d7e0, #e7dbf3 55%, #fdf1e4);
-  color: #6b3b4b;
-}
-
-.tema input:checked + span {
-  border-color: var(--aksen);
-  box-shadow: 0 0 0 3px rgb(138 90 31 / 0.25);
 }
 
 .daftar-item {
@@ -451,12 +422,12 @@ details .tombol {
 /* Phone preview */
 .panel-pratinjau {
   position: sticky;
-  top: 1.5rem;
+  top: 4.5rem;
   align-self: start;
 }
 
 .bingkai-hp {
-  height: min(780px, calc(100vh - 3rem));
+  height: min(760px, calc(100vh - 6rem));
   border: 10px solid #1d1a18;
   border-radius: 2.2rem;
   overflow: hidden;
@@ -509,6 +480,10 @@ details .tombol {
 }
 
 @media (max-width: 900px) {
+  .nav-kepala a:not(.tombol) {
+    display: none;
+  }
+
   .tata-letak {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -566,4 +541,136 @@ details .tombol {
   .notifikasi {
     transition: none;
   }
+}
+
+/* ---------- Font picker ---------- */
+
+.panel-font {
+  margin: 0.75rem 0 1rem;
+  border: 1px solid var(--garis);
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 0.6);
+}
+
+.panel-font > summary {
+  padding: 0.85rem 1rem;
+  font-weight: 600;
+}
+
+.panel-font[open] > summary {
+  border-bottom: 1px solid var(--garis);
+}
+
+.panel-font > :not(summary) {
+  margin-inline: 1rem;
+}
+
+.ringkasan-font {
+  color: var(--teks-lembut);
+  font-weight: 400;
+}
+
+.grup-font {
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.grup-font legend {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.kisi-font {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.5rem;
+  max-height: 24rem;
+  padding: 0.25rem 0.35rem 0.25rem 0.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.jenis-font {
+  grid-column: 1 / -1;
+  margin: 0.75rem 0 0;
+  color: var(--teks-lembut);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kartu-font {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0.6rem 0.4rem 0.5rem;
+  border: 1px solid var(--garis);
+  border-radius: 0.6rem;
+  background: #ffffff;
+  font-weight: 400;
+  text-align: center;
+  cursor: pointer;
+}
+
+.kartu-font:hover {
+  border-color: var(--aksen);
+}
+
+.kartu-font:has(.pilih-font:checked) {
+  border-color: var(--aksen);
+  box-shadow: 0 0 0 2px var(--aksen);
+  background: rgb(138 90 31 / 0.06);
+}
+
+.kartu-font:has(.pilih-font:focus-visible) {
+  outline: 3px solid var(--aksen);
+  outline-offset: 2px;
+}
+
+.pilih-font {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  min-height: 0;
+  height: 1px;
+  opacity: 0;
+}
+
+.contoh-nama {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: calc(1.55rem * var(--skala, 1));
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nama-font {
+  color: var(--teks-lembut);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 520px) {
+  .kisi-font {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contoh-nama {
+    font-size: calc(1.2rem * var(--skala, 1));
+  }
+}
+
+.contoh-font {
+  margin: 0.4rem 0 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  font-size: 1.1rem;
+  line-height: 1.4;
 }

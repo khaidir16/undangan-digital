@@ -10,6 +10,12 @@ test('input bukan objek menghasilkan undangan kosong dengan nilai bawaan', () =>
   assert.deepEqual(inv.acara, []);
 });
 
+test('semua ID template dari registri diterima', () => {
+  for (const tema of ['minimal', 'bunga', 'navy-emas', 'rose-quartz']) {
+    assert.equal(normalizeInvitation({ tema }).tema, tema);
+  }
+});
+
 test('pilihan di luar daftar diganti nilai bawaan', () => {
   const inv = normalizeInvitation({ tema: '<script>', agama: 'lain', urutan: 'x', acara: [{ zona: 'GMT' }] });
   assert.equal(inv.tema, 'klasik');
@@ -67,4 +73,10 @@ test('publishErrors meminta nama kedua mempelai dan satu acara bertanggal', () =
     acara: [{ tanggal: '2027-02-14' }],
   });
   assert.deepEqual(publishErrors(lengkap), []);
+});
+
+test('pilihan font dinormalkan: nama asing dikosongkan, nama terdaftar dipertahankan', () => {
+  assert.deepEqual(normalizeInvitation({}).font, { nama: '', judul: '', badan: '' });
+  const inv = normalizeInvitation({ font: { nama: 'Allura', judul: 'x"; }', badan: 42 } });
+  assert.deepEqual(inv.font, { nama: 'Allura', judul: '', badan: '' });
 });

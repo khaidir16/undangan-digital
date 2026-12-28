@@ -6,7 +6,8 @@ Buka: **https://khaidir16.github.io/undangan-digital/**
 
 ## Fitur
 
-- Tiga tema: Klasik, Minimal, dan Bunga.
+- 50 template dalam delapan kategori: Elegan, Floral, Minimalis, Rustic & Boho, Modern, Nusantara, Islami, dan Pastel. Galeri di halaman pembuat menampilkan contoh setiap template dengan nama mempelai yang sedang diisi.
+- 90 pilihan font dari Google Fonts (38 skrip, 25 serif, 21 sans-serif, dan 6 dekoratif). Font nama mempelai, judul, dan teks bisa diganti sendiri-sendiri di template mana pun.
 - Salam pembuka dan penutup untuk Islam, Kristen, Katolik, Hindu, Buddha, Konghucu, atau umum.
 - Sampul dengan nama tamu ("Kepada Yth. Bapak Budi") dan tombol "Buka Undangan".
 - Profil kedua mempelai dan orang tua, kutipan, serta foto berdua.
@@ -20,9 +21,10 @@ Buka: **https://khaidir16.github.io/undangan-digital/**
 ## Cara pakai
 
 1. Buka halaman pembuat, isi nama mempelai, acara, dan bagian lain yang diperlukan. Tombol "Isi dengan contoh" mengisi formulir dengan data contoh.
-2. Periksa tampilan di panel pratinjau. Di HP, tekan tombol "Lihat pratinjau".
-3. Di bagian "Bagikan undangan", tempel daftar nama tamu, satu nama per baris.
-4. Kirim tautan ke setiap tamu dengan tombol "Kirim WA", atau salin pesannya.
+2. Pilih template di galeri. Saring galeri per kategori, atau buka "Ganti font" untuk mengganti font bawaan template.
+3. Periksa tampilan di panel pratinjau. Di HP, tekan tombol "Lihat pratinjau".
+4. Di bagian "Bagikan undangan", tempel daftar nama tamu, satu nama per baris.
+5. Kirim tautan ke setiap tamu dengan tombol "Kirim WA", atau salin pesannya.
 
 Untuk mengubah undangan yang sudah dibagikan, tempel tautannya di "Ubah undangan yang sudah pernah dibuat". Tautan berubah setiap kali isi undangan berubah, jadi bagikan ulang tautan yang baru.
 
@@ -62,12 +64,17 @@ Struktur berkas:
 
 | Berkas | Isi |
 | --- | --- |
-| `index.html`, `js/editor.js`, `css/editor.css` | Halaman pembuat undangan |
+| `index.html`, `js/editor.js`, `css/editor.css`, `css/landing.css` | Halaman pembuat undangan dan galeri template |
 | `undangan.html`, `js/undangan.js`, `css/undangan.css` | Halaman undangan yang dibuka tamu |
+| `js/lib/templat.js`, `css/templat.css`, `assets/` | Daftar 50 template, 90 font, serta ornamen SVG |
 | `js/lib/codec.js` | Kompresi data ke tautan dan sebaliknya |
 | `js/lib/schema.js` | Validasi dan pembersihan data undangan |
 | `js/lib/format.js` | Format tanggal, jam, kalender, peta, dan pesan WhatsApp |
 | `tests/` | Tes unit untuk `js/lib/` |
+
+## Desain template
+
+Arah gaya template mengacu pada tren undangan pernikahan yang populer di Canva dan layanan undangan digital Indonesia, seperti palet sage, terakota, dusty blue, dan emas, serta motif adat. Semua tata letak, ornamen SVG, dan palet warna dibuat sendiri untuk proyek ini tanpa menyalin desain dari sumber tersebut. Font memakai lisensi terbuka (SIL OFL atau Apache) dari Google Fonts.
 
 ## Lisensi
 
