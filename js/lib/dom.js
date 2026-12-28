@@ -53,6 +53,20 @@ export async function salinTeks(text) {
   }
 }
 
+/**
+ * @param {string} nama file name
+ * @param {Blob} blob
+ */
+export function unduh(nama, blob) {
+  const url = URL.createObjectURL(blob);
+  const tautan = /** @type {HTMLAnchorElement} */ (el('a', { attrs: { href: url, download: nama } }));
+  document.body.append(tautan);
+  tautan.click();
+  tautan.remove();
+  // Safari reads the file after the click returns, so the URL must stay valid for a while.
+  window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
 let timerNotifikasi = 0;
 
 /**

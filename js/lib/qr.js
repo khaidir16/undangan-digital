@@ -44,3 +44,17 @@ export function kanvasQr({ ukuran, gelap }, lebarMin) {
   }
   return canvas;
 }
+
+/**
+ * @param {string} text
+ * @param {number} lebarMin
+ * @param {'L' | 'M'} [koreksi]
+ * @returns {Promise<Blob>} PNG image
+ */
+export function blobQr(text, lebarMin, koreksi = 'M') {
+  const matriks = matriksQr(text, koreksi);
+  if (!matriks) return Promise.reject(new Error('Teks terlalu panjang untuk kode QR.'));
+  return new Promise((resolve, reject) => {
+    kanvasQr(matriks, lebarMin).toBlob((blob) => (blob ? resolve(blob) : reject(new Error('Gambar gagal dibuat.'))), 'image/png');
+  });
+}
