@@ -23,7 +23,6 @@
 
   --radius: 1rem;
   --ruang-bagian: clamp(3rem, 2.5rem + 3vw, 4.5rem);
-  --durasi: 700ms;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -197,14 +196,6 @@ textarea:focus-visible {
 .bagian {
   padding: var(--ruang-bagian) 0;
   border-bottom: 1px solid var(--garis);
-  opacity: 0;
-  transform: translateY(1.5rem);
-  transition: opacity var(--durasi) var(--ease), transform var(--durasi) var(--ease);
-}
-
-.bagian.muncul {
-  opacity: 1;
-  transform: none;
 }
 
 .salam {
@@ -485,12 +476,6 @@ textarea:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .bagian {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 
   .tombol-musik.berputar {

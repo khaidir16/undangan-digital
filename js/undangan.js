@@ -18,7 +18,8 @@ import {
 import { kamus, salam } from './lib/bahasa.js';
 import { el, terapkanTemplat, unduh } from './lib/dom.js';
 import { buatIcs } from './lib/kalender.js';
-import { JEDA_GERBANG_MS, mainkanPembuka, tanpaGerak } from './pembuka.js';
+import { pasangGulir } from './gulir.js';
+import { JEDA_GERBANG_MS, mainkanPembuka } from './pembuka.js';
 import { kreditLagu, sumberMusik } from './lib/lagu.js';
 import { cariTemplat, denganFont, fontTemplat, urlFont } from './lib/templat.js';
 import { pasangGaleri, renderGaleri } from './undangan-galeri.js';
@@ -31,6 +32,15 @@ import { pasangNavigasi, perbaruiNavigasi } from './undangan-navigasi.js';
 /** @typedef {import('./lib/bahasa.js').Kamus} Kamus */
 
 const $ = (/** @type {string} */ id) => /** @type {HTMLElement} */ (document.getElementById(id));
+
+/** Lists animate item by item, so their containers are left out. @type {Parameters<typeof pasangGulir>[1]} */
+const GERAK_GULIR = [
+  ['lebar', '.bagian > .ornamen'],
+  ['kiri', '.mempelai:first-child, .daftar-kisah > li'],
+  ['kanan', '.mempelai:last-child'],
+  ['besar', '.bingkai-foto, .dan-besar, .hitung-mundur > div, .warna-busana > li, .foto-galeri, .kartu-tiket'],
+  ['naik', '.daftar-kartu > *, .bagian > :not(.daftar-mempelai, .daftar-kisah, .hitung-mundur, .daftar-kartu, .warna-busana, .galeri)'],
+];
 
 const state = {
   /** @type {Invitation | null} */ inv: null,
@@ -396,21 +406,9 @@ function bukaUndangan() {
   $('salam-buka').focus({ preventScroll: true });
 }
 
-function pasangAnimasiMuncul() {
-  const bagian = document.querySelectorAll('.bagian');
-  if (!('IntersectionObserver' in window) || tanpaGerak()) {
-    bagian.forEach((b) => b.classList.add('muncul'));
-    return;
-  }
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      observer.unobserve(entry.target);
-      const tunda = document.body.classList.contains('membuka') ? JEDA_GERBANG_MS : 0;
-      window.setTimeout(() => entry.target.classList.add('muncul'), tunda);
-    }
-  }, { rootMargin: '0px 0px -12% 0px' });
-  bagian.forEach((b) => observer.observe(b));
+function pasangAnimasiGulir() {
+  const jedaGerbang = () => (document.body.classList.contains('membuka') ? JEDA_GERBANG_MS : 0);
+  pasangGulir($('isi'), GERAK_GULIR, jedaGerbang);
 }
 
 function pasangPeristiwa() {
@@ -445,5 +443,5 @@ function pasangPeristiwa() {
 pasangPeristiwa();
 pasangGaleri();
 pasangNavigasi();
-pasangAnimasiMuncul();
+pasangAnimasiGulir();
 muat();

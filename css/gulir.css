@@ -1,0 +1,49 @@
+/* Scroll animations. js/gulir.js adds and removes these classes. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .gulir-sembunyi {
+    opacity: 0;
+  }
+
+  .gulir-naik,
+  .gulir-kiri,
+  .gulir-kanan,
+  .gulir-besar,
+  .gulir-lebar {
+    animation: gulir-naik 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--jeda-gulir, 0ms) backwards;
+  }
+
+  /* Items that come in from the right must not widen the page on a phone. */
+  .isi {
+    overflow-x: clip;
+  }
+
+  .gulir-naik.gulir-dari-atas { animation-name: gulir-turun; }
+  .gulir-kiri { animation-name: gulir-kiri; }
+  .gulir-kanan { animation-name: gulir-kanan; }
+  .gulir-besar { animation-name: gulir-besar; }
+  .gulir-lebar { animation-name: gulir-lebar; }
+}
+
+@keyframes gulir-naik {
+  from { opacity: 0; translate: 0 32px; }
+}
+
+@keyframes gulir-turun {
+  from { opacity: 0; translate: 0 -32px; }
+}
+
+@keyframes gulir-kiri {
+  from { opacity: 0; translate: -40px 0; }
+}
+
+@keyframes gulir-kanan {
+  from { opacity: 0; translate: 40px 0; }
+}
+
+@keyframes gulir-besar {
+  from { opacity: 0; scale: 0.86; }
+}
+
+@keyframes gulir-lebar {
+  from { opacity: 0; scale: 0.2 1; }
+}
