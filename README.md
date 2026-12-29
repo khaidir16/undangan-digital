@@ -12,7 +12,7 @@ Buka: **https://khaidir16.github.io/undangan-digital/**
 - Formulir kritik dan saran yang mengirim masukan ke WhatsApp pengembang.
 - Salam pembuka dan penutup untuk Islam, Kristen, Katolik, Hindu, Buddha, Konghucu, atau umum.
 - Isi undangan dalam Bahasa Indonesia atau Inggris.
-- Sampul dengan nama tamu ("Kepada Yth. Bapak Budi") dan animasi gerbang saat tamu menekan "Buka Undangan". Kelopak, daun, atau titik cahaya jatuh sesuai gaya template. Animasi dimatikan untuk pengguna yang memilih gerak minimal di perangkatnya.
+- Sampul dengan nama tamu ("Kepada Yth. Bapak Budi") dan animasi gerbang saat tamu menekan "Buka Undangan". Kelopak, daun, atau titik cahaya jatuh sesuai gaya template. Saat halaman digulir, setiap elemen memudar masuk, naik, bergeser, atau membesar, dan animasinya berulang setiap kali elemen itu masuk layar. Semua animasi dimatikan untuk pengguna yang memilih gerak minimal di perangkatnya.
 - 12 lagu yang bisa didengarkan dan dipilih di formulir, atau lagu sendiri dari tautan MP3.
 - Profil kedua mempelai dan orang tua dengan foto dan akun Instagram, kutipan, serta foto berdua.
 - Kisah perjalanan, galeri hingga 10 foto, warna busana tamu, tautan siaran langsung, dan daftar turut mengundang.
