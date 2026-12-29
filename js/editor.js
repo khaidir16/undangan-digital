@@ -6,6 +6,7 @@ import { pasangQris, perbaruiInfoQris } from './editor-qris.js';
 import { bacaTamu, daftarTamu, isiTamu, pasangTamu, perbaruiTamu } from './editor-tamu.js';
 import { pasangTemplat, perbaruiGaleri } from './editor-templat.js';
 import { BASIS_UNDANGAN, KUNCI_DRAF } from './lib/alamat.js';
+import { pasangGulir } from './gulir.js';
 import { LinkError, decodeData, encodeData } from './lib/codec.js';
 import { el, notifikasi, salinDanBeriTahu } from './lib/dom.js';
 import { JENIS_SARAN, bacaHash, saranWhatsAppUrl, tautanTamu } from './lib/format.js';
@@ -14,6 +15,13 @@ import { normalizeInvitation, publishErrors, ringkas } from './lib/schema.js';
 const JEDA_PEMBARUAN_MS = 350;
 // Developer's WhatsApp for visitor feedback; the same number is public on khaidir16.github.io.
 const NOMOR_SARAN = '6285750281871';
+
+/** @type {Parameters<typeof pasangGulir>[1]} */
+const GERAK_GULIR = [
+  ['besar', '.hero-kartu, .kartu-templat, .fitur li'],
+  ['kiri', '.tanya details'],
+  ['naik', '.hero-teks > *, .langkah li, .fitur > h2, .tanya > h2, .form-saran, .panel-form .kartu, .panel-form .kartu > *'],
+];
 
 const $ = (/** @type {string} */ id) => /** @type {HTMLElement} */ (document.getElementById(id));
 const form = /** @type {HTMLFormElement} */ ($('form-undangan'));
@@ -245,6 +253,7 @@ async function mulai() {
     },
   });
   pasangPeristiwa();
+  pasangGulir(/** @type {HTMLElement} */ (document.querySelector('main')), GERAK_GULIR);
   isiDraf(muatDraf() ?? {});
   if (location.hash.includes('d=')) {
     try {
